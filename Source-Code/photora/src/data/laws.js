@@ -104,6 +104,60 @@ export const MYTHS_FACTS = [
   }
 ]
 
+export const SENSITIVE_ZONES = [
+  {
+    id: 'airports',
+    title: 'Airports & Border Zones',
+    emoji: '✈️',
+    level: 'Strict Security',
+    color: '#3B82F6',
+    privacy: 'Passengers, airport staff, and border officers have heightened security and identity privacy around checkpoints. Screens, passports, and boarding passes contain sensitive personal data.',
+    consent: 'Always ask before photographing airline staff, fellow travellers up close, or families with children. Never film security officers performing screening duties without official clearance.',
+    rules: 'Casual terminal photos in public departure/arrival halls are often okay, but security screening, immigration, customs, and tarmac areas are strictly off-limits for photography.',
+    neverShoot: [
+      'X-ray scanners, metal detectors, and baggage screening monitors',
+      'Passport control booths, visas, or immigration officers',
+      'Boarding passes with visible barcodes/names of other travellers',
+      'Airfield aprons, control towers, or emergency drills (where restricted)'
+    ],
+    globalNote: 'Heavily enforced in the USA (TSA/CBP checkpoints), India (DGCA/CISF), Singapore, UK, Japan, and UAE. Look for camera-ban signs before raising your phone.'
+  },
+  {
+    id: 'hospitals',
+    title: 'Hospitals & Healthcare Spaces',
+    emoji: '🏥',
+    level: 'High Privacy',
+    color: '#10B981',
+    privacy: 'Patients are vulnerable and medically protected. Laws like HIPAA (USA), GDPR (EU), and national medical privacy codes strongly protect health status, faces, and treatment details.',
+    consent: 'Written consent from the patient (or legal guardian) AND hospital administration is usually required before photographing anyone inside a clinic, ward, or emergency entrance.',
+    rules: 'Personal family photos in a private room may be allowed with staff permission, provided no other patients, charts, monitors, or medical staff appear in frame.',
+    neverShoot: [
+      'Other patients, waiting room crowds, or visitors without consent',
+      'Patient charts, wristbands, prescriptions, or monitor screens',
+      'Emergency bays, active ambulances, or accident victims',
+      'Doctors, nurses, or staff without their explicit agreement'
+    ],
+    globalNote: 'Posting photos of accidents or injured individuals online without consent carries severe fines under UAE Cybercrime Law and strict tort/privacy laws across Europe and Asia.'
+  },
+  {
+    id: 'restricted',
+    title: 'Restricted & Security Places',
+    emoji: '🛡️',
+    level: 'Prohibited',
+    color: '#8B5CF6',
+    privacy: 'Security facilities, defence personnel, and protected government operations carry national-security and operational confidentiality protections.',
+    consent: 'Casual verbal consent from a guard is NOT enough. Official written authorization or a press/film permit from the governing authority is required.',
+    rules: 'Obey every “No Photography”, “Protected Area”, or “Skyddsobjekt” sign immediately—even from outside a fence or with a drone overhead.',
+    neverShoot: [
+      'Military bases, naval docks, barracks, and border fences',
+      'Police checkpoints, intelligence offices, and active security drills',
+      'Courthouses, courtrooms, and witness/defendant areas',
+      'Power plants, dams, nuclear sites, and critical infrastructure'
+    ],
+    globalNote: 'Covered by Official Secrets Acts (India, UK), National Key Points Act (South Africa), Skyddsobjekt signs (Sweden), and strict Federal decrees (UAE, Singapore).'
+  }
+]
+
 export const PLACE_RULES = [
   {
     id: 'streets',

@@ -1,15 +1,23 @@
-import { ArrowRight, CheckCircle2, Copy, ShieldCheck, Sparkles, XCircle } from 'lucide-react'
-import { CALM_STEPS, KNOW_YOUR_RIGHTS, MYTHS_FACTS } from '../data/laws.js'
+import { useState } from 'react'
+import { AlertOctagon, ArrowRight, Camera, CheckCircle2, Copy, Lock, ShieldCheck, Sparkles, UserCheck, XCircle } from 'lucide-react'
+import { CALM_STEPS, KNOW_YOUR_RIGHTS, MYTHS_FACTS, SENSITIVE_ZONES } from '../data/laws.js'
 
 export function RightsView({ onNavigate, onCopy }) {
+  const [zoneFilter, setZoneFilter] = useState('all')
+
   const quickCardText = `PHOTORA — KNOW YOUR RIGHTS QUICK SUMMARY
 1. Public View: In many countries, openly visible public scenes are legal to shoot.
 2. Your Gear: Private guards normally cannot seize your camera or force deletion.
 3. Copyright: You automatically own your original photographs in most countries.
 4. Privacy: Respect private spaces, sensitive sites, and guardian consent for minors.
 5. Boundaries: Malls/cafés/museums are private property and may set photo rules.
-6. Commercial Use: Signed model releases are usually needed for paid ads.
+6. Sensitive Places: Never shoot airport security, hospital patients, or restricted military sites.
+7. Commercial Use: Signed model releases are usually needed for paid ads.
 (Educational awareness only — not formal legal advice.)`
+
+  const visibleZones = zoneFilter === 'all'
+    ? SENSITIVE_ZONES
+    : SENSITIVE_ZONES.filter((z) => z.id === zoneFilter)
 
   return (
     <div className="rights-wrap">
@@ -20,8 +28,8 @@ export function RightsView({ onNavigate, onCopy }) {
           </span>
           <h1>Know Your Rights</h1>
           <p>
-            Six plain-English photography rights every creator, traveller, and student should know
-            before stepping out with a camera anywhere in the world.
+            Six plain-English photography rights plus privacy, consent, and safety rules for
+            airports, hospitals, and restricted places around the world.
           </p>
           <div className="hero-actions">
             <button className="btn btn-white" onClick={() => onNavigate('saved')}>
@@ -39,6 +47,10 @@ export function RightsView({ onNavigate, onCopy }) {
             <div className="lbl">Core Rights</div>
           </div>
           <div className="stat-glass">
+            <div className="num">3</div>
+            <div className="lbl">Sensitive Zones</div>
+          </div>
+          <div className="stat-glass">
             <div className="num">4</div>
             <div className="lbl">Calm Steps</div>
           </div>
@@ -46,12 +58,86 @@ export function RightsView({ onNavigate, onCopy }) {
             <div className="num">4</div>
             <div className="lbl">Myths Busted</div>
           </div>
-          <div className="stat-glass">
-            <div className="num">100%</div>
-            <div className="lbl">Plain English</div>
-          </div>
         </div>
       </section>
+
+      {/* Sensitive Places: Airports, Hospitals & Restricted Areas */}
+      <div className="section-head">
+        <div>
+          <h2>Privacy, Consent & Sensitive Places</h2>
+          <span className="muted" style={{ fontSize: '0.88rem' }}>
+            Dedicated rules for Airports, Hospitals, and Restricted Areas
+          </span>
+        </div>
+        <div className="zone-filter-row">
+          {[
+            { id: 'all', label: 'All (3)' },
+            { id: 'airports', label: '✈️ Airports' },
+            { id: 'hospitals', label: '🏥 Hospitals' },
+            { id: 'restricted', label: '🛡️ Restricted' }
+          ].map((f) => (
+            <button
+              key={f.id}
+              className={`filter-pill ${zoneFilter === f.id ? 'active' : ''}`}
+              onClick={() => setZoneFilter(f.id)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="zone-grid">
+        {visibleZones.map((zone) => (
+          <article key={zone.id} className="card zone-card" style={{ '--zone-color': zone.color }}>
+            <div className="zone-head">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div className="flag-circle" style={{ fontSize: '1.6rem' }}>{zone.emoji}</div>
+                <div>
+                  <h3 style={{ fontSize: '1.22rem' }}>{zone.title}</h3>
+                  <span
+                    className="status-badge"
+                    style={{ color: zone.color, background: `${zone.color}22`, marginTop: 4 }}
+                  >
+                    <span className="status-dot" style={{ background: zone.color }} />
+                    {zone.level}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="zone-three-cols">
+              <div className="zone-info-box">
+                <div className="zone-info-title"><Lock size={14} color="#3B82F6" /> Privacy</div>
+                <p>{zone.privacy}</p>
+              </div>
+              <div className="zone-info-box">
+                <div className="zone-info-title"><UserCheck size={14} color="#10B981" /> Consent</div>
+                <p>{zone.consent}</p>
+              </div>
+              <div className="zone-info-box">
+                <div className="zone-info-title"><Camera size={14} color="#8B5CF6" /> Photography Rules</div>
+                <p>{zone.rules}</p>
+              </div>
+            </div>
+
+            <div className="zone-never-box">
+              <div className="zone-info-title" style={{ color: '#a78bfa' }}>
+                <AlertOctagon size={15} color="#8B5CF6" /> Do Not Photograph
+              </div>
+              <ul>
+                {zone.neverShoot.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="place-world-note">
+              <strong>Global Note:</strong> {zone.globalNote}
+            </div>
+          </article>
+        ))}
+      </div>
 
       <div className="section-head">
         <h2>Your 6 Core Photography Rights</h2>

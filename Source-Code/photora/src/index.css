@@ -1979,3 +1979,89 @@ button, input, select, textarea {
   background: rgba(16, 185, 129, 0.2);
   color: #10b981;
 }
+
+/* ===================================================
+   Sensitive Zones: Airports, Hospitals & Restricted
+   =================================================== */
+.zone-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zone-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.zone-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 14px;
+}
+.zone-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--zone-color, #3b82f6);
+}
+
+.zone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.zone-three-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 780px) {
+  .zone-three-cols {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.zone-info-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 14px;
+}
+.zone-info-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+.zone-info-box p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.zone-never-box {
+  background: rgba(139, 92, 246, 0.11);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 14px;
+  padding: 13px 15px;
+}
+.zone-never-box ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 5px;
+  font-size: 0.85rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
