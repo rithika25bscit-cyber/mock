@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Bookmark, Compass, FileSignature, Globe2, Home, Info, LogOut, Moon, Play, Sparkles, Sun, Trophy } from 'lucide-react'
-import { DAILY_TIPS } from './data/laws.js'
 import { PhotoraLogo } from './components/Logo.jsx'
 import { SplashScreen } from './components/SplashScreen.jsx'
 import { AuthGate } from './components/AuthGate.jsx'
@@ -32,7 +31,6 @@ export default function App() {
     }
   })
   const [xp, setXp] = useState(() => Number(localStorage.getItem('photora_xp') || '0'))
-  const [tipIndex, setTipIndex] = useState(0)
   const [selectedCountry, setSelectedCountry] = useState(null)
   const [toast, setToast] = useState('')
   const [showSplash, setShowSplash] = useState(true)
@@ -177,12 +175,18 @@ export default function App() {
       <main className="main-container" key={tab}>
         {tab === 'home' && (
           <HomeView
+            user={user}
             onNavigate={handleNavigate}
             onSelectCountry={setSelectedCountry}
             xp={xp}
+            onAddXp={(n) => {
+              setXp((x) => x + n)
+              showToast(`+${n} XP earned!`)
+            }}
             savedCount={savedIds.length}
-            tip={DAILY_TIPS[tipIndex]}
-            onNextTip={() => setTipIndex((i) => (i + 1) % DAILY_TIPS.length)}
+            onCopy={handleCopy}
+            onSignOut={handleSignOut}
+            onReplaySplash={() => setShowSplash(true)}
           />
         )}
         {tab === 'atlas' && (
