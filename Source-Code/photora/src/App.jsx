@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Bookmark, Compass, FileSignature, Globe2, Home, Info, Moon, Sparkles, Sun, Trophy } from 'lucide-react'
+import { Bookmark, Compass, FileSignature, Globe2, Home, Info, Moon, Play, Sparkles, Sun, Trophy } from 'lucide-react'
 import { DAILY_TIPS } from './data/laws.js'
 import { PhotoraLogo } from './components/Logo.jsx'
+import { SplashScreen } from './components/SplashScreen.jsx'
 import { HomeView } from './components/HomeView.jsx'
 import { AtlasView } from './components/AtlasView.jsx'
 import { ScenarioView } from './components/ScenarioView.jsx'
@@ -33,6 +34,7 @@ export default function App() {
   const [tipIndex, setTipIndex] = useState(0)
   const [selectedCountry, setSelectedCountry] = useState(null)
   const [toast, setToast] = useState('')
+  const [showSplash, setShowSplash] = useState(true)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
@@ -110,6 +112,14 @@ export default function App() {
             </span>
             <button
               className="icon-btn"
+              onClick={() => setShowSplash(true)}
+              aria-label="Replay splash screen"
+              title="Replay splash intro"
+            >
+              <Play size={16} color="#F72585" />
+            </button>
+            <button
+              className="icon-btn"
               onClick={() => setDark((d) => !d)}
               aria-label="Toggle dark mode"
               title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -179,6 +189,8 @@ export default function App() {
         onCopy={handleCopy}
         onClose={() => setSelectedCountry(null)}
       />
+
+      {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
 
       {toast && <div className="toast">{toast}</div>}
     </div>
