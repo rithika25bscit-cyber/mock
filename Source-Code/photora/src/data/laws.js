@@ -27,6 +27,144 @@ export const STATUS_META = {
 
 export const REGIONS = ['All', 'Americas', 'Europe', 'Asia', 'Oceania', 'Africa', 'Middle East']
 
+export const REAL_LIFE_SITUATIONS = [
+  {
+    id: 1,
+    emoji: '🌅',
+    title: 'Taking a sunset photo from a public sidewalk',
+    verdict: 'green',
+    label: 'Allowed',
+    explanation: 'Open views of skies, buildings, and public streets captured from public ground are generally legal in most countries around the world.',
+    bestMove: 'Enjoy the shot! Just avoid blocking pedestrian walkways or stepping onto private lawns.'
+  },
+  {
+    id: 2,
+    emoji: '🎸',
+    title: 'Photographing a street musician for social media',
+    verdict: 'amber',
+    label: 'Caution',
+    explanation: 'In open countries (USA, UK, Australia) public performers are usually fine to capture, while strict privacy nations (France, Germany, South Korea) expect consent for close-ups posted online.',
+    bestMove: 'Smile, leave a small tip if you can, and ask if it’s okay to tag or post their portrait.'
+  },
+  {
+    id: 3,
+    emoji: '✈️',
+    title: 'Taking a selfie in an airport security line',
+    verdict: 'red',
+    label: 'Avoid',
+    explanation: 'Security checkpoints, X-ray monitors, immigration booths, and screening staff are restricted in nearly every airport worldwide for safety and identity privacy.',
+    bestMove: 'Wait until you pass security into the public departure lounge or gate area before taking travel selfies.'
+  },
+  {
+    id: 4,
+    emoji: '☕',
+    title: 'Snapping a photo of your coffee at a café',
+    verdict: 'green',
+    label: 'Allowed',
+    explanation: 'Quick personal food/drink photos are almost always welcomed—just remember cafés are private property and owners set the rules for larger shoots.',
+    bestMove: 'Keep your camera compact, avoid capturing other guests’ faces, and ask staff before using a tripod.'
+  },
+  {
+    id: 5,
+    emoji: '👮',
+    title: 'Filming police officers during a public traffic stop',
+    verdict: 'amber',
+    label: 'Caution',
+    explanation: 'Protected in places like the USA, UK, Canada, and Australia if you do not interfere, but restricted or illegal in countries like the UAE and near sensitive security zones.',
+    bestMove: 'Stay well back, keep your hands visible, never obstruct officers, and check your local country guide.'
+  },
+  {
+    id: 6,
+    emoji: '🧒',
+    title: 'Photographing children playing in a public park',
+    verdict: 'red',
+    label: 'Avoid',
+    explanation: 'Even where technically permitted in open crowds, taking identifiable photos of minors without parent/guardian consent carries serious safety, privacy, and legal risks worldwide.',
+    bestMove: 'Always ask the parent or guardian first, or frame wide distant scenery with no recognizable faces.'
+  },
+  {
+    id: 7,
+    emoji: '🏛️',
+    title: 'Using camera flash inside an art museum or temple',
+    verdict: 'red',
+    label: 'Avoid',
+    explanation: 'Repeated flash bursts damage fragile pigments, ancient textiles, and historic artworks—and sacred shrines often prohibit photography altogether.',
+    bestMove: 'Turn flash completely off, check entry signs, and respect staff guidance in sacred spaces.'
+  },
+  {
+    id: 8,
+    emoji: '🚁',
+    title: 'Flying a drone over a crowded beach festival',
+    verdict: 'red',
+    label: 'Avoid',
+    explanation: 'Aviation authorities worldwide (FAA, DGCA, CAA, EASA, CASA) heavily restrict flying drones over uninvolved crowds due to injury and airspace risks.',
+    bestMove: 'Only fly in approved open zones, check airspace apps first, and keep safe distance from people.'
+  },
+  {
+    id: 9,
+    emoji: '🏥',
+    title: 'Taking photos inside a hospital waiting room',
+    verdict: 'red',
+    label: 'Avoid',
+    explanation: 'Medical spaces protect patient privacy strictly (HIPAA, GDPR, and national health privacy laws). Other patients, charts, and staff should never be photographed without consent.',
+    bestMove: 'Put your camera away in clinics and emergency areas unless you have explicit written permission.'
+  },
+  {
+    id: 10,
+    emoji: '🗿',
+    title: 'Shooting a famous historic monument with a tripod',
+    verdict: 'amber',
+    label: 'Caution',
+    explanation: 'Handheld personal shots are usually fine, but many monuments and archaeological sites (like in India, Italy, and Mexico) ban tripods or charge camera/permit fees.',
+    bestMove: 'Check ticket desk rules before setting up a tripod—paying a small permit fee keeps your shoot stress-free.'
+  },
+  {
+    id: 11,
+    emoji: '🪟',
+    title: 'Zooming through a stranger’s open window from the street',
+    verdict: 'red',
+    label: 'Avoid',
+    explanation: 'People have a strong legal expectation of privacy inside their own homes—using a telephoto lens to look inside violates privacy laws almost everywhere.',
+    bestMove: 'Keep your framing strictly on public exteriors, streets, and architecture.'
+  },
+  {
+    id: 12,
+    emoji: '🛍️',
+    title: 'Using a stranger’s candid portrait to advertise a product',
+    verdict: 'red',
+    label: 'Avoid',
+    explanation: 'Commercial ads almost universally require a signed Model Release from identifiable people. Without it, you risk takedowns and financial claims.',
+    bestMove: 'Use Photora’s Release Builder tab to get written permission before publishing any paid or promotional image.'
+  },
+  {
+    id: 13,
+    emoji: '🚆',
+    title: 'Photographing a busy train station platform',
+    verdict: 'amber',
+    label: 'Caution',
+    explanation: 'Quick travel snapshots are often tolerated, yet many transit authorities ban tripods, flash, or filming security personnel for commuter safety.',
+    bestMove: 'Keep gear handheld, never use flash toward oncoming trains, and step clear of platform edges.'
+  },
+  {
+    id: 14,
+    emoji: '🛡️',
+    title: 'Taking photos near a military base or border fence',
+    verdict: 'red',
+    label: 'Avoid',
+    explanation: 'Defence bases, borders, and marked protected sites (“Skyddsobjekt”, “National Key Points”) are strictly banned under national-security laws.',
+    bestMove: 'Lower your camera immediately whenever you spot restricted-area signage—even if shooting from outside.'
+  },
+  {
+    id: 15,
+    emoji: '🚑',
+    title: 'Posting a photo of a road accident or injured person',
+    verdict: 'red',
+    label: 'Avoid',
+    explanation: 'Sharing photos of victims, emergencies, or accidents violates human dignity and carries severe fines under cybercrime laws (e.g., UAE) and privacy statutes worldwide.',
+    bestMove: 'Leave space for emergency responders and never photograph or share injured people online.'
+  }
+]
+
 export const KNOW_YOUR_RIGHTS = [
   {
     id: 'public-view',

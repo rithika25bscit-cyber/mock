@@ -2065,3 +2065,38 @@ button, input, select, textarea {
   line-height: 1.48;
   color: var(--text-muted);
 }
+
+/* ===================================================
+   15 Real-Life Photography Situations
+   =================================================== */
+.situation-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.situation-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--sit-color, #3b82f6);
+}
+.sit-num {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.sit-move {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.11);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
