@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Bookmark, Compass, FileSignature, Globe2, Home, Info, LogOut, Moon, Play, ShieldCheck, Sparkles, Sun, TrendingUp, Trophy } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { Bookmark, Compass, FileSignature, Globe2, Home, Info, Moon, Play, ShieldCheck, Sparkles, Sun, TrendingUp, Trophy, User } from 'lucide-react'
 import { PhotoraLogo } from './components/Logo.jsx'
 import { SplashScreen } from './components/SplashScreen.jsx'
 import { AuthGate } from './components/AuthGate.jsx'
@@ -11,8 +11,10 @@ import { ReleaseView } from './components/ReleaseView.jsx'
 import { RightsView } from './components/RightsView.jsx'
 import { SavedView } from './components/SavedView.jsx'
 import { ProgressView } from './components/ProgressView.jsx'
+import { ProfileView } from './components/ProfileView.jsx'
 import { CountryModal } from './components/CountryModal.jsx'
 import { LESSONS } from './data/lessons.js'
+import { ACHIEVEMENTS, REWARDS } from './data/achievements.js'
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', icon: Home },
@@ -22,8 +24,18 @@ const NAV_ITEMS = [
   { id: 'quiz', label: 'Quiz', icon: Trophy },
   { id: 'progress', label: 'Progress', icon: TrendingUp },
   { id: 'release', label: 'Release', icon: FileSignature },
-  { id: 'saved', label: 'Saved', icon: Bookmark }
+  { id: 'saved', label: 'Saved', icon: Bookmark },
+  { id: 'profile', label: 'Profile', icon: User }
 ]
+
+const DEFAULT_SETTINGS = {
+  badgeAlerts: true,
+  dailyTips: true,
+  quizNudges: true,
+  animations: true,
+  browserAlerts: false,
+  reminderTime: '09:00'
+}
 
 export default function App() {
   const [tab, setTab] = useState('home')
@@ -60,6 +72,28 @@ export default function App() {
       return []
     }
   })
+  const [settings, setSettings] = useState(() => {
+    try {
+      return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem('photora_settings') || '{}') }
+    } catch {
+      return DEFAULT_SETTINGS
+    }
+  })
+  const [claimedRewards, setClaimedRewards] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('photora_claimed_rewards') || '[]')
+    } catch {
+      return []
+    }
+  })
+  const [notifiedBadges, setNotifiedBadges] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('photora_notified_badges') || '[]')
+    } catch {
+      return []
+    }
+  })
+  const [celebration, setCelebration] = useState(null)
   const [selectedCountry, setSelectedCountry] = useState(null)
   const [toast, setToast] = useState('')
   const [showSplash, setShowSplash] = useState(true)
@@ -95,6 +129,106 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('photora_quiz_history', JSON.stringify(quizHistory))
   }, [quizHistory])
+
+  useEffect(() => {
+    localStorage.setItem('photora_settings', JSON.stringify(settings))
+  }, [settings])
+
+  useEffect(() => {
+    localStorage.setItem('photora_claimed_rewards', JSON.stringify(claimedRewards))
+  }, [claimedRewards])
+
+  useEffect(() => {
+    localStorage.setItem('photora_notified_badges', JSON.stringify(notifiedBadges))
+  }, [notifiedBadges])
+
+  const stats = useMemo(() => {
+    const bestAccuracy = quizHistory.length > 0
+      ? Math.max(...quizHistory.map((item) => item.accuracy || 0))
+      : 0
+    return {
+      xp,
+      completedLessonsCount: completedLessons.length,
+      quizCount: quizHistory.length,
+      bestAccuracy,
+      savedCount: savedIds.length
+    }
+  }, [xp, completedLessons.length, quizHistory, savedIds.length])
+
+  const unlockedCount = useMemo(
+    () => ACHIEVEMENTS.filter((a) => a.current(stats) >= a.target).length,
+    [stats]
+  )
+
+  const claimableRewardsCount = useMemo(
+    () => REWARDS.filter((r) => r.isEligible({ ...stats, unlockedCount }) && !claimedRewards.includes(r.id)).length,
+    [stats, unlockedCount, claimedRewards]
+  )
+
+  useEffect(() => {
+    const newlyUnlocked = ACHIEVEMENTS.filter(
+      (a) => a.current(stats) >= a.target && !notifiedBadges.includes(a.id)
+    )
+    if (newlyUnlocked.length === 0) return
+    setNotifiedBadges((prev) => [...prev, ...newlyUnlocked.map((a) => a.id)])
+    const totalBonus = newlyUnlocked.reduce((sum, a) => sum + a.xpBonus, 0)
+    if (totalBonus > 0) setXp((x) => x + totalBonus)
+    if (settings.badgeAlerts && user) {
+      const first = newlyUnlocked[0]
+      triggerCelebration({
+        icon: first.icon,
+        label: newlyUnlocked.length > 1 ? `${newlyUnlocked.length} Badges Unlocked!` : 'Badge Unlocked!',
+        title: first.title,
+        xp: totalBonus
+      })
+    }
+  }, [stats, notifiedBadges, settings.badgeAlerts, user])
+
+  function triggerCelebration(payload) {
+    setCelebration(payload)
+    window.clearTimeout(window.__photoraCelebrate)
+    window.__photoraCelebrate = window.setTimeout(() => setCelebration(null), 3600)
+  }
+
+  function handleUpdateSettings(patch) {
+    setSettings((prev) => ({ ...prev, ...patch }))
+    showToast('Settings saved!')
+  }
+
+  function handleUpdateUser(patch) {
+    setUser((prev) => {
+      if (!prev) return prev
+      const next = { ...prev, ...patch }
+      if (localStorage.getItem('photora_session')) {
+        localStorage.setItem('photora_session', JSON.stringify(next))
+      }
+      return next
+    })
+    showToast('Profile updated!')
+  }
+
+  function handleClaimReward(reward) {
+    if (claimedRewards.includes(reward.id)) return
+    setClaimedRewards((prev) => [...prev, reward.id])
+    if (reward.bonusXp) {
+      setXp((x) => x + reward.bonusXp)
+    }
+    if (reward.type === 'frame' && reward.frameClass) {
+      handleUpdateUser({ avatarFrame: reward.frameClass })
+    } else if (reward.type === 'title' && reward.titleValue) {
+      handleUpdateUser({ title: reward.titleValue })
+    }
+    if (settings.badgeAlerts) {
+      triggerCelebration({
+        icon: reward.icon,
+        label: 'Reward Claimed!',
+        title: reward.title,
+        xp: reward.bonusXp || 0
+      })
+    } else {
+      showToast(`Claimed ${reward.title}!`)
+    }
+  }
 
   function handleToggleLesson(lesson) {
     const isDone = completedLessons.includes(lesson.id)
@@ -232,13 +366,17 @@ export default function App() {
             </button>
             <button
               className="user-chip"
-              onClick={handleSignOut}
-              title={`${user.name} (${user.isGuest ? 'Guest' : 'Member'}) — click to sign out`}
-              aria-label="Sign out or switch account"
+              onClick={() => handleNavigate('profile')}
+              title={`${user.name} — Open Profile, Badges & Settings`}
+              aria-label="Open profile and settings"
             >
-              <span className="user-avatar">{(user.name || 'P').charAt(0).toUpperCase()}</span>
+              <span className={`user-avatar ${user.avatarFrame || ''}`}>
+                {(user.name || 'P').charAt(0).toUpperCase()}
+              </span>
               <span className="user-chip-name">{user.isGuest ? 'Guest' : user.name.split(' ')[0]}</span>
-              <LogOut size={14} className="muted" />
+              {claimableRewardsCount > 0 && (
+                <span className="reward-nav-dot" title={`${claimableRewardsCount} rewards ready`} />
+              )}
             </button>
           </div>
         </div>
@@ -293,6 +431,22 @@ export default function App() {
           />
         )}
         {tab === 'release' && <ReleaseView onCopy={handleCopy} />}
+        {tab === 'profile' && (
+          <ProfileView
+            user={user}
+            onUpdateUser={handleUpdateUser}
+            onSignOut={handleSignOut}
+            onReplaySplash={() => setShowSplash(true)}
+            dark={dark}
+            onToggleDark={() => setDark((d) => !d)}
+            settings={settings}
+            onUpdateSettings={handleUpdateSettings}
+            onTestNotification={showToast}
+            stats={stats}
+            claimedRewards={claimedRewards}
+            onClaimReward={handleClaimReward}
+          />
+        )}
         {tab === 'saved' && (
           <SavedView
             savedIds={savedIds}
@@ -334,6 +488,30 @@ export default function App() {
       />
 
       {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
+
+      {celebration && (
+        <div
+          className={`celebration-banner ${settings.animations ? 'celebrate-anim' : ''}`}
+          role="status"
+          onClick={() => setCelebration(null)}
+        >
+          {settings.animations && (
+            <div className="confetti-burst" aria-hidden="true">
+              {Array.from({ length: 12 }, (_, idx) => (
+                <span key={idx} className={`confetti-piece cp-${idx}`} />
+              ))}
+            </div>
+          )}
+          <div className="celebration-icon">{celebration.icon}</div>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="celebration-label">{celebration.label}</div>
+            <div className="celebration-title">{celebration.title}</div>
+          </div>
+          {celebration.xp > 0 && (
+            <span className="lesson-xp-pill">+{celebration.xp} XP</span>
+          )}
+        </div>
+      )}
 
       {toast && <div className="toast">{toast}</div>}
     </div>

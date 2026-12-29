@@ -621,6 +621,13 @@ export function HomeView({
             >
               <TrendingUp size={14} /> Progress Tracker ({completedLessonsCount}/{totalLessonsCount})
             </button>
+            <button
+              className="btn btn-mint"
+              style={{ padding: '9px 12px', fontSize: '0.82rem', gridColumn: 'span 2' }}
+              onClick={() => onNavigate('profile')}
+            >
+              <Trophy size={14} /> Profile, Badges & Settings
+            </button>
             <button className="btn btn-soft" style={{ padding: '9px 12px', fontSize: '0.82rem' }} onClick={() => onNavigate('saved')}>
               <Bookmark size={14} /> Saved ({savedCount})
             </button>
