@@ -121,7 +121,7 @@ function shuffle(arr) {
   return copy
 }
 
-export function LegalGame({ onAddXp }) {
+export function LegalGame({ onAddXp, onRecordQuiz }) {
   const [deck, setDeck] = useState(() => shuffle(GAME_CARDS))
   const [index, setIndex] = useState(0)
   const [lives, setLives] = useState(3)
@@ -164,6 +164,16 @@ export function LegalGame({ onAddXp }) {
   function handleNext() {
     if (lives === 0 || index + 1 >= deck.length) {
       setGameOver(true)
+      if (onRecordQuiz) {
+        onRecordQuiz({
+          mode: 'game',
+          label: 'Legal or Illegal',
+          score: correctCount,
+          total: deck.length,
+          accuracy: Math.round((correctCount / deck.length) * 100),
+          xpEarned: correctCount * 15
+        })
+      }
       return
     }
     setIndex((i) => i + 1)

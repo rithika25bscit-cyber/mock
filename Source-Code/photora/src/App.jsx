@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Bookmark, Compass, FileSignature, Globe2, Home, Info, LogOut, Moon, Play, ShieldCheck, Sparkles, Sun, Trophy } from 'lucide-react'
+import { Bookmark, Compass, FileSignature, Globe2, Home, Info, LogOut, Moon, Play, ShieldCheck, Sparkles, Sun, TrendingUp, Trophy } from 'lucide-react'
 import { PhotoraLogo } from './components/Logo.jsx'
 import { SplashScreen } from './components/SplashScreen.jsx'
 import { AuthGate } from './components/AuthGate.jsx'
@@ -10,7 +10,9 @@ import { QuizView } from './components/QuizView.jsx'
 import { ReleaseView } from './components/ReleaseView.jsx'
 import { RightsView } from './components/RightsView.jsx'
 import { SavedView } from './components/SavedView.jsx'
+import { ProgressView } from './components/ProgressView.jsx'
 import { CountryModal } from './components/CountryModal.jsx'
+import { LESSONS } from './data/lessons.js'
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', icon: Home },
@@ -18,6 +20,7 @@ const NAV_ITEMS = [
   { id: 'rights', label: 'Rights', icon: ShieldCheck },
   { id: 'scenario', label: 'Check', icon: Compass },
   { id: 'quiz', label: 'Quiz', icon: Trophy },
+  { id: 'progress', label: 'Progress', icon: TrendingUp },
   { id: 'release', label: 'Release', icon: FileSignature },
   { id: 'saved', label: 'Saved', icon: Bookmark }
 ]
@@ -36,6 +39,27 @@ export default function App() {
     }
   })
   const [xp, setXp] = useState(() => Number(localStorage.getItem('photora_xp') || '0'))
+  const [completedLessons, setCompletedLessons] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('photora_completed_lessons') || '[]')
+    } catch {
+      return []
+    }
+  })
+  const [awardedLessons, setAwardedLessons] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('photora_awarded_lessons') || '[]')
+    } catch {
+      return []
+    }
+  })
+  const [quizHistory, setQuizHistory] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('photora_quiz_history') || '[]')
+    } catch {
+      return []
+    }
+  })
   const [selectedCountry, setSelectedCountry] = useState(null)
   const [toast, setToast] = useState('')
   const [showSplash, setShowSplash] = useState(true)
@@ -59,6 +83,49 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('photora_xp', String(xp))
   }, [xp])
+
+  useEffect(() => {
+    localStorage.setItem('photora_completed_lessons', JSON.stringify(completedLessons))
+  }, [completedLessons])
+
+  useEffect(() => {
+    localStorage.setItem('photora_awarded_lessons', JSON.stringify(awardedLessons))
+  }, [awardedLessons])
+
+  useEffect(() => {
+    localStorage.setItem('photora_quiz_history', JSON.stringify(quizHistory))
+  }, [quizHistory])
+
+  function handleToggleLesson(lesson) {
+    const isDone = completedLessons.includes(lesson.id)
+    if (isDone) {
+      setCompletedLessons((prev) => prev.filter((id) => id !== lesson.id))
+      showToast(`Marked "${lesson.title}" as remaining`)
+      return
+    }
+    setCompletedLessons((prev) => [...prev, lesson.id])
+    if (!awardedLessons.includes(lesson.id)) {
+      setAwardedLessons((prev) => [...prev, lesson.id])
+      setXp((x) => x + lesson.xpReward)
+      showToast(`Lesson complete! +${lesson.xpReward} XP earned!`)
+    } else {
+      showToast(`Lesson marked complete!`)
+    }
+  }
+
+  function handleRecordQuiz(entry) {
+    const record = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      timestamp: new Date().toISOString(),
+      ...entry
+    }
+    setQuizHistory((prev) => [record, ...prev].slice(0, 50))
+  }
+
+  function handleClearHistory() {
+    setQuizHistory([])
+    showToast('Quiz history cleared')
+  }
 
   function showToast(msg) {
     setToast(msg)
@@ -189,6 +256,8 @@ export default function App() {
               showToast(`+${n} XP earned!`)
             }}
             savedCount={savedIds.length}
+            completedLessonsCount={completedLessons.length}
+            totalLessonsCount={LESSONS.length}
             onCopy={handleCopy}
             onSignOut={handleSignOut}
             onReplaySplash={() => setShowSplash(true)}
@@ -212,7 +281,17 @@ export default function App() {
           />
         )}
         {tab === 'scenario' && <ScenarioView onNavigate={handleNavigate} />}
-        {tab === 'quiz' && <QuizView xp={xp} onAddXp={(n) => setXp((x) => x + n)} />}
+        {tab === 'quiz' && <QuizView xp={xp} onAddXp={(n) => setXp((x) => x + n)} onRecordQuiz={handleRecordQuiz} />}
+        {tab === 'progress' && (
+          <ProgressView
+            xp={xp}
+            completedLessons={completedLessons}
+            onToggleLesson={handleToggleLesson}
+            quizHistory={quizHistory}
+            onClearHistory={handleClearHistory}
+            onNavigate={handleNavigate}
+          />
+        )}
         {tab === 'release' && <ReleaseView onCopy={handleCopy} />}
         {tab === 'saved' && (
           <SavedView

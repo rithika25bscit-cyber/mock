@@ -17,6 +17,7 @@ import {
   Shield,
   Sparkles,
   Trophy,
+  TrendingUp,
   User,
   Users,
   X,
@@ -122,6 +123,8 @@ export function HomeView({
   xp,
   onAddXp,
   savedCount,
+  completedLessonsCount = 0,
+  totalLessonsCount = 8,
   onCopy,
   onSignOut,
   onReplaySplash
@@ -611,6 +614,13 @@ export function HomeView({
           </div>
 
           <div className="dash-profile-actions">
+            <button
+              className="btn btn-primary"
+              style={{ padding: '9px 12px', fontSize: '0.82rem', gridColumn: 'span 2' }}
+              onClick={() => onNavigate('progress')}
+            >
+              <TrendingUp size={14} /> Progress Tracker ({completedLessonsCount}/{totalLessonsCount})
+            </button>
             <button className="btn btn-soft" style={{ padding: '9px 12px', fontSize: '0.82rem' }} onClick={() => onNavigate('saved')}>
               <Bookmark size={14} /> Saved ({savedCount})
             </button>

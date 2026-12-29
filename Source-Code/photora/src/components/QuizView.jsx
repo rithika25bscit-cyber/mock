@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
-import { Award, CheckCircle2, Flame, Gamepad2, HelpCircle, RotateCcw, Share2, Sparkles, XCircle } from 'lucide-react'
+import { Award, CheckCircle2, Compass, Flame, Gamepad2, HelpCircle, RotateCcw, Share2, Sparkles, XCircle } from 'lucide-react'
 import { QUIZ_QUESTIONS } from '../data/laws.js'
 import { LegalGame } from './LegalGame.jsx'
+import { WhatWouldYouDoGame } from './WhatWouldYouDoGame.jsx'
 
 const BADGES = [
   { min: 40, name: 'Street Scholar', color: '#10B981', icon: '📸' },
@@ -12,7 +13,7 @@ const BADGES = [
 
 const QUIZ_LENGTH = 10
 
-export function QuizView({ xp, onAddXp }) {
+export function QuizView({ xp, onAddXp, onRecordQuiz }) {
   const [mode, setMode] = useState('game') // 'game' | 'quiz'
   const [round, setRound] = useState(0)
   const [index, setIndex] = useState(0)
@@ -65,6 +66,16 @@ export function QuizView({ xp, onAddXp }) {
   function handleNext() {
     if (index + 1 >= QUIZ_LENGTH) {
       setFinished(true)
+      if (onRecordQuiz) {
+        onRecordQuiz({
+          mode: 'quiz',
+          label: '10-Question Quiz',
+          score,
+          total: QUIZ_LENGTH,
+          accuracy: Math.round((score / QUIZ_LENGTH) * 100),
+          xpEarned: score * 20
+        })
+      }
     } else {
       setIndex((i) => i + 1)
       setPicked(null)
@@ -124,7 +135,15 @@ export function QuizView({ xp, onAddXp }) {
           className={`atlas-switch-btn ${mode === 'game' ? 'active' : ''}`}
           onClick={() => setMode('game')}
         >
-          <Gamepad2 size={16} /> Legal or Illegal Game
+          <Gamepad2 size={16} /> Legal or Illegal
+        </button>
+        <button
+          role="tab"
+          aria-selected={mode === 'wwyd'}
+          className={`atlas-switch-btn ${mode === 'wwyd' ? 'active' : ''}`}
+          onClick={() => setMode('wwyd')}
+        >
+          <Compass size={16} /> What Would You Do?
         </button>
         <button
           role="tab"
@@ -137,7 +156,9 @@ export function QuizView({ xp, onAddXp }) {
       </div>
 
       {mode === 'game' ? (
-        <LegalGame onAddXp={onAddXp} />
+        <LegalGame onAddXp={onAddXp} onRecordQuiz={onRecordQuiz} />
+      ) : mode === 'wwyd' ? (
+        <WhatWouldYouDoGame onAddXp={onAddXp} onRecordQuiz={onRecordQuiz} />
       ) : (
       <div className="grid-2" style={{ alignItems: 'start' }}>
         <div className="card">
