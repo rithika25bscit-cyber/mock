@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import { Award, CheckCircle2, Flame, RotateCcw, Share2, Sparkles, XCircle } from 'lucide-react'
+import { Award, CheckCircle2, Flame, Gamepad2, HelpCircle, RotateCcw, Share2, Sparkles, XCircle } from 'lucide-react'
 import { QUIZ_QUESTIONS } from '../data/laws.js'
+import { LegalGame } from './LegalGame.jsx'
 
 const BADGES = [
   { min: 40, name: 'Street Scholar', color: '#10B981', icon: '📸' },
@@ -12,6 +13,7 @@ const BADGES = [
 const QUIZ_LENGTH = 10
 
 export function QuizView({ xp, onAddXp }) {
+  const [mode, setMode] = useState('game') // 'game' | 'quiz'
   const [round, setRound] = useState(0)
   const [index, setIndex] = useState(0)
   const [picked, setPicked] = useState(null)
@@ -102,9 +104,9 @@ export function QuizView({ xp, onAddXp }) {
     <div>
       <div className="section-head" style={{ marginTop: 4 }}>
         <div>
-          <h1 style={{ fontSize: '2rem' }}>10-Question Legal Awareness Quiz</h1>
+          <h1 style={{ fontSize: '2rem' }}>Legal Awareness Arena</h1>
           <p className="muted" style={{ marginTop: 4 }}>
-            Test your knowledge with instant score tracking, explanations, and full review at the end.
+            Play the rapid-fire Legal or Illegal game or take the 10-question explained quiz.
           </p>
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -115,6 +117,28 @@ export function QuizView({ xp, onAddXp }) {
         </div>
       </div>
 
+      <div className="atlas-switcher" role="tablist" aria-label="Quiz Arena mode" style={{ marginBottom: 18 }}>
+        <button
+          role="tab"
+          aria-selected={mode === 'game'}
+          className={`atlas-switch-btn ${mode === 'game' ? 'active' : ''}`}
+          onClick={() => setMode('game')}
+        >
+          <Gamepad2 size={16} /> Legal or Illegal Game
+        </button>
+        <button
+          role="tab"
+          aria-selected={mode === 'quiz'}
+          className={`atlas-switch-btn ${mode === 'quiz' ? 'active' : ''}`}
+          onClick={() => setMode('quiz')}
+        >
+          <HelpCircle size={16} /> 10-Question Quiz
+        </button>
+      </div>
+
+      {mode === 'game' ? (
+        <LegalGame onAddXp={onAddXp} />
+      ) : (
       <div className="grid-2" style={{ alignItems: 'start' }}>
         <div className="card">
           {finished ? (
@@ -270,6 +294,7 @@ export function QuizView({ xp, onAddXp }) {
           </div>
         </div>
       </div>
+      )}
     </div>
   )
 }
