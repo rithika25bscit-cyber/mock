@@ -1,0 +1,186 @@
+import { useEffect, useState } from 'react'
+import { Bookmark, Compass, FileSignature, Globe2, Home, Info, Moon, Sparkles, Sun, Trophy } from 'lucide-react'
+import { DAILY_TIPS } from './data/laws.js'
+import { PhotoraLogo } from './components/Logo.jsx'
+import { HomeView } from './components/HomeView.jsx'
+import { AtlasView } from './components/AtlasView.jsx'
+import { ScenarioView } from './components/ScenarioView.jsx'
+import { QuizView } from './components/QuizView.jsx'
+import { ReleaseView } from './components/ReleaseView.jsx'
+import { SavedView } from './components/SavedView.jsx'
+import { CountryModal } from './components/CountryModal.jsx'
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home', icon: Home },
+  { id: 'atlas', label: 'Atlas', icon: Globe2 },
+  { id: 'scenario', label: 'Check', icon: Compass },
+  { id: 'quiz', label: 'Quiz', icon: Trophy },
+  { id: 'release', label: 'Release', icon: FileSignature },
+  { id: 'saved', label: 'Saved', icon: Bookmark }
+]
+
+export default function App() {
+  const [tab, setTab] = useState('home')
+  const [dark, setDark] = useState(() => localStorage.getItem('photora_theme') === 'dark')
+  const [savedIds, setSavedIds] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('photora_saved') || '["usa","india"]')
+    } catch {
+      return ['usa', 'india']
+    }
+  })
+  const [xp, setXp] = useState(() => Number(localStorage.getItem('photora_xp') || '0'))
+  const [tipIndex, setTipIndex] = useState(0)
+  const [selectedCountry, setSelectedCountry] = useState(null)
+  const [toast, setToast] = useState('')
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+    localStorage.setItem('photora_theme', dark ? 'dark' : 'light')
+  }, [dark])
+
+  useEffect(() => {
+    localStorage.setItem('photora_saved', JSON.stringify(savedIds))
+  }, [savedIds])
+
+  useEffect(() => {
+    localStorage.setItem('photora_xp', String(xp))
+  }, [xp])
+
+  function showToast(msg) {
+    setToast(msg)
+    window.clearTimeout(window.__photoraToast)
+    window.__photoraToast = window.setTimeout(() => setToast(''), 2400)
+  }
+
+  function handleToggleSave(id) {
+    setSavedIds((prev) => {
+      const exists = prev.includes(id)
+      showToast(exists ? 'Removed from saved laws' : 'Saved offline for quick access!')
+      return exists ? prev.filter((x) => x !== id) : [...prev, id]
+    })
+  }
+
+  async function handleCopy(text, msg = 'Copied to clipboard!') {
+    try {
+      await navigator.clipboard.writeText(text)
+      showToast(msg)
+    } catch {
+      showToast('Select text manually to copy')
+    }
+  }
+
+  function handleNavigate(nextTab) {
+    setTab(nextTab)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  return (
+    <div className="app-shell">
+      <div className="orb orb-1" />
+      <div className="orb orb-2" />
+      <div className="orb orb-3" />
+
+      <header className="topbar">
+        <div className="topbar-inner">
+          <button className="brand-btn" onClick={() => handleNavigate('home')}>
+            <PhotoraLogo size={38} />
+            <div style={{ textAlign: 'left' }}>
+              <span className="brand-name brand-font">Photora</span>
+              <span className="brand-sub">Public Photography Law</span>
+            </div>
+          </button>
+
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {NAV_ITEMS.map(({ id, label, icon: Icon }) => (
+              <button
+                key={id}
+                className={`nav-pill ${tab === id ? 'active' : ''}`}
+                onClick={() => handleNavigate(id)}
+              >
+                <Icon size={16} />
+                {label}
+              </button>
+            ))}
+          </nav>
+
+          <div className="topbar-actions">
+            <span className="xp-chip" title="Awareness XP">
+              <Sparkles size={14} /> {xp} XP
+            </span>
+            <button
+              className="icon-btn"
+              onClick={() => setDark((d) => !d)}
+              aria-label="Toggle dark mode"
+              title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {dark ? <Sun size={18} color="#FFB703" /> : <Moon size={18} color="#4361EE" />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="main-container" key={tab}>
+        {tab === 'home' && (
+          <HomeView
+            onNavigate={handleNavigate}
+            onSelectCountry={setSelectedCountry}
+            xp={xp}
+            savedCount={savedIds.length}
+            tip={DAILY_TIPS[tipIndex]}
+            onNextTip={() => setTipIndex((i) => (i + 1) % DAILY_TIPS.length)}
+          />
+        )}
+        {tab === 'atlas' && (
+          <AtlasView
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
+            onSelectCountry={setSelectedCountry}
+          />
+        )}
+        {tab === 'scenario' && <ScenarioView onNavigate={handleNavigate} />}
+        {tab === 'quiz' && <QuizView xp={xp} onAddXp={(n) => setXp((x) => x + n)} />}
+        {tab === 'release' && <ReleaseView onCopy={handleCopy} />}
+        {tab === 'saved' && (
+          <SavedView
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
+            onSelectCountry={setSelectedCountry}
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        <div className="disclaimer-banner no-print">
+          <Info size={18} style={{ flexShrink: 0 }} />
+          <span>
+            <strong>Photora Educational Notice:</strong> Laws change and vary by city, venue, and situation.
+            Photora promotes global public photography awareness and does not constitute formal legal advice.
+          </span>
+        </div>
+      </main>
+
+      <nav className="bottom-nav" aria-label="Mobile navigation">
+        {NAV_ITEMS.map(({ id, label, icon: Icon }) => (
+          <button
+            key={id}
+            className={`bottom-nav-btn ${tab === id ? 'active' : ''}`}
+            onClick={() => handleNavigate(id)}
+          >
+            <Icon size={18} />
+            <span>{label}</span>
+          </button>
+        ))}
+      </nav>
+
+      <CountryModal
+        country={selectedCountry}
+        saved={selectedCountry ? savedIds.includes(selectedCountry.id) : false}
+        onToggleSave={handleToggleSave}
+        onCopy={handleCopy}
+        onClose={() => setSelectedCountry(null)}
+      />
+
+      {toast && <div className="toast">{toast}</div>}
+    </div>
+  )
+}

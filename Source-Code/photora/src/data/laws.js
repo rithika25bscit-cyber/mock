@@ -1,0 +1,579 @@
+export const STATUS_META = {
+  open: {
+    label: 'Open',
+    color: '#06D6A0',
+    bg: 'rgba(6, 214, 160, 0.14)',
+    summary: 'Generally permissive in public spaces'
+  },
+  caution: {
+    label: 'Caution',
+    color: '#FFB703',
+    bg: 'rgba(255, 183, 3, 0.16)',
+    summary: 'Allowed with notable privacy or site rules'
+  },
+  strict: {
+    label: 'Strict',
+    color: '#FF5A5F',
+    bg: 'rgba(255, 90, 95, 0.14)',
+    summary: 'Strong personality or consent protections'
+  },
+  restricted: {
+    label: 'Restricted',
+    color: '#9B5DE5',
+    bg: 'rgba(155, 93, 229, 0.15)',
+    summary: 'Heavy restrictions on people and security sites'
+  }
+}
+
+export const REGIONS = ['All', 'Americas', 'Europe', 'Asia', 'Oceania', 'Africa', 'Middle East']
+
+export const COUNTRIES = [
+  {
+    id: 'usa',
+    name: 'United States',
+    flag: '🇺🇸',
+    region: 'Americas',
+    status: 'open',
+    accent: '#4361EE',
+    tagline: 'Strong First Amendment protection in public spaces.',
+    publicSpaces: 'Generally legal to photograph anything in plain view from a public place (streets, parks, sidewalks).',
+    people: 'No reasonable expectation of privacy in public crowds. Avoid private areas like restrooms or peering into homes.',
+    police: 'Filming police performing official duties in public is constitutionally protected, provided you do not interfere.',
+    drones: 'FAA rules apply: recreational TRUST certificate, under 400 ft, no flight over crowds without compliance, respect no-fly zones.',
+    commercial: 'Editorial/artistic use usually needs no release; commercial advertising typically requires a signed model/property release.',
+    keyLaw: 'First Amendment & State Privacy Statutes',
+    tip: 'If approached on private property (like a mall), owners can ask you to stop or leave—politely comply.'
+  },
+  {
+    id: 'india',
+    name: 'India',
+    flag: '🇮🇳',
+    region: 'Asia',
+    status: 'caution',
+    accent: '#FF5A5F',
+    tagline: 'Vibrant street culture balanced with privacy and heritage rules.',
+    publicSpaces: 'Photography is generally allowed on public streets, though many monuments and museums restrict tripods or charge camera fees.',
+    people: 'Be respectful, especially with women, children, and religious gatherings. Consent is strongly advised for close-up portraits.',
+    police: 'Avoid photographing military zones, border areas, airports, and sensitive government installations.',
+    drones: 'DGCA Digital Sky rules require drone registration (UIN) and checking Green/Yellow/Red airspace zones before flying.',
+    commercial: 'Commercial use of identifiable people requires explicit consent / model release; monument shoots often need permits.',
+    keyLaw: 'Constitution Art. 19(1)(a), Art. 21 (Privacy) & Official Secrets Act',
+    tip: 'Ask with a smile before taking portraits—most locals appreciate respect and often pose warmly!'
+  },
+  {
+    id: 'uk',
+    name: 'United Kingdom',
+    flag: '🇬🇧',
+    region: 'Europe',
+    status: 'open',
+    accent: '#00B4D8',
+    tagline: 'No general right to privacy in open public spaces.',
+    publicSpaces: 'Taking photos in public places is broadly permitted, even of buildings and landmarks (Freedom of Panorama applies).',
+    people: 'Generally allowed in public without consent, though harassment or stalking laws apply if someone is repeatedly targeted.',
+    police: 'Legal to photograph police in public. Officers generally cannot force you to delete photos or seize cameras without lawful grounds.',
+    drones: 'CAA registration and Flyer ID required for most drones above 250g; keep clear of airports and uninvolved crowds.',
+    commercial: 'Commercial campaigns require model releases for identifiable people and permission for certain trademarked sites.',
+    keyLaw: 'Human Rights Act, GDPR (data handling) & Protection from Harassment Act',
+    tip: 'Trafalgar Square and Royal Parks have special commercial filming permit requirements.'
+  },
+  {
+    id: 'france',
+    name: 'France',
+    flag: '🇫🇷',
+    region: 'Europe',
+    status: 'strict',
+    accent: '#7B2CBF',
+    tagline: 'Famous for strong "Droit à l’image" (right to one’s image).',
+    publicSpaces: 'Public scenes are allowed, but note that some modern landmarks (like the Eiffel Tower night light show) carry copyright.',
+    people: 'Publishing identifiable close-up photos of individuals usually requires their explicit consent unless it is a genuine crowd/news scene.',
+    police: 'Filming police is lawful as long as it is not done with malicious intent to cause harm or obstruct duties.',
+    drones: 'EU EASA rules apply; flying drones over urban public areas or crowds in France is tightly restricted.',
+    commercial: 'Strict requirement for written model releases; non-consensual commercial use can result in fines.',
+    keyLaw: 'French Civil Code Article 9 (Right to Privacy & Image)',
+    tip: 'Shoot wider environmental frames or silhouettes when capturing candid Paris moments without asking.'
+  },
+  {
+    id: 'germany',
+    name: 'Germany',
+    flag: '🇩🇪',
+    region: 'Europe',
+    status: 'strict',
+    accent: '#FFB703',
+    tagline: 'Strict privacy rights under "Recht am eigenen Bild".',
+    publicSpaces: 'Architecture from public streets is generally okay (Panoramafreiheit), but avoid peering into private yards or homes.',
+    people: 'Publishing identifiable photos of people generally requires prior consent, except for public figures, crowds, or newsworthy events.',
+    police: 'Do not publish identifiable faces of officers in non-newsworthy contexts; never impede emergency services.',
+    drones: 'EU EASA drone framework applies, with strong local bans near hospitals, highways, residential homes, and nature reserves.',
+    commercial: 'Written releases are essential for commercial or promotional publication.',
+    keyLaw: 'KUG §22–23 & EU GDPR',
+    tip: 'Keep portraits private or obtain a quick signed release on your phone before sharing publicly.'
+  },
+  {
+    id: 'japan',
+    name: 'Japan',
+    flag: '🇯🇵',
+    region: 'Asia',
+    status: 'caution',
+    accent: '#F72585',
+    tagline: 'Strong cultural emphasis on privacy and portrait rights (Shōzōken).',
+    publicSpaces: 'Street scenes and landscapes are widely loved, though shrines, temples, and shops often post "No Photo" signs.',
+    people: 'Avoid close-up candid portraits of strangers, especially minors, without permission. Faces may be expected to be blurred online.',
+    police: 'Do not block traffic or disrupt public order. Many train stations restrict tripods and commercial shoots.',
+    drones: 'Strict MLIT rules: registration required for drones 100g+, densely populated areas (DID) are no-fly without permits.',
+    commercial: 'Explicit model and location releases are standard for any monetized or promotional use.',
+    keyLaw: 'Civil Code Tort Provisions & Portrait Rights Precedent',
+    tip: 'Saying "Sumimasen, shashin ii desu ka?" (Excuse me, may I take a photo?) goes a very long way.'
+  },
+  {
+    id: 'australia',
+    name: 'Australia',
+    flag: '🇦🇺',
+    region: 'Oceania',
+    status: 'open',
+    accent: '#06D6A0',
+    tagline: 'Generally free in public places with strong decency protections.',
+    publicSpaces: 'You can legally photograph from public land, including buildings, street art, and landscapes.',
+    people: 'No general tort of privacy prevents street photography, though harassing, stalking, or indecent filming is illegal.',
+    police: 'Allowed to film police from a safe distance without obstructing their work.',
+    drones: 'CASA rules: max 120m height, 30m away from people, keep within visual line of sight, no night flying without approval.',
+    commercial: 'Avoid implying endorsement of a product or brand without a signed model release.',
+    keyLaw: 'State Summary Offences Acts & Australian Consumer Law',
+    tip: 'Always double-check rules at beaches, pools, and children’s playgrounds where sensitivity is high.'
+  },
+  {
+    id: 'canada',
+    name: 'Canada',
+    flag: '🇨🇦',
+    region: 'Americas',
+    status: 'open',
+    accent: '#FF5A5F',
+    tagline: 'Broad public freedoms, with extra caution in Quebec.',
+    publicSpaces: 'Public photography is broadly permitted nationwide. Check transit and museum rules for tripods.',
+    people: 'Most provinces allow public street photography, but Quebec’s Civil Code strongly protects a person’s right to control their image.',
+    police: 'Legal to record police in public as long as you do not obstruct or interfere.',
+    drones: 'Transport Canada regulates drones 250g+ with pilot certification, registration, and strict airspace checks.',
+    commercial: 'Model releases are required for commercial advertising; Quebec requires consent even for many editorial publications.',
+    keyLaw: 'Charter of Rights & Quebec Civil Code (Art. 35–36)',
+    tip: 'Traveling to Montreal? Treat portrait publishing more like France—ask before posting close-ups!'
+  },
+  {
+    id: 'brazil',
+    name: 'Brazil',
+    flag: '🇧🇷',
+    region: 'Americas',
+    status: 'caution',
+    accent: '#06D6A0',
+    tagline: 'Colourful street life with constitutional image-right protection.',
+    publicSpaces: 'Public streets and landmarks are freely photographed for personal enjoyment.',
+    people: 'Publishing someone’s image for commercial gain—or in a way that harms dignity—requires explicit authorization.',
+    police: 'Exercise awareness and situational safety; filming authorities in public is lawful when safe and non-obstructive.',
+    drones: 'ANAC, DECEA, and ANATEL registrations apply depending on drone weight and flight zone.',
+    commercial: 'Written model releases are mandatory for commercial advertising and paid campaigns.',
+    keyLaw: 'Federal Constitution Art. 5(X) & Civil Code Art. 20',
+    tip: 'Be mindful of personal safety and camera visibility in busy urban districts.'
+  },
+  {
+    id: 'south-africa',
+    name: 'South Africa',
+    flag: '🇿🇦',
+    region: 'Africa',
+    status: 'caution',
+    accent: '#FFB703',
+    tagline: 'Open public photography except near National Key Points.',
+    publicSpaces: 'General street and wildlife photography is popular and legal, though private estates and reserves have entry rules.',
+    people: 'Respectful consent is expected for recognizable portraits, particularly of vulnerable groups and children.',
+    police: 'Avoid photographing National Key Points (certain military, energy, and security sites) without authorization.',
+    drones: 'SACAA prohibits flying drones near crowds, roads, national parks, or above 120m without an operating certificate.',
+    commercial: 'Model and property releases are needed for commercial publications.',
+    keyLaw: 'Constitution of South Africa & National Key Points Act',
+    tip: 'In national parks, drones are strictly banned to protect wildlife from stress.'
+  },
+  {
+    id: 'singapore',
+    name: 'Singapore',
+    flag: '🇸🇬',
+    region: 'Asia',
+    status: 'caution',
+    accent: '#00B4D8',
+    tagline: 'Clean, scenic city with strict rules on security and harassment.',
+    publicSpaces: 'Public sightseeing and architecture shots are allowed; malls and MRT stations may restrict tripods or commercial gear.',
+    people: 'Public shots are common, but upskirting, voyeurism, or harassing photography carry severe legal penalties.',
+    police: 'Avoid sensitive defence/government installations marked with "No Photography" signs.',
+    drones: 'CAAS permits are required for drones over 250g in many areas; strict no-fly zones near airports and military bases.',
+    commercial: 'Commercial shoots at iconic public venues often require agency permits and signed releases.',
+    keyLaw: 'Protection from Harassment Act & Protected Areas Act',
+    tip: 'Always watch for small "No Photography" signs near government buildings and transit hubs.'
+  },
+  {
+    id: 'uae',
+    name: 'United Arab Emirates',
+    flag: '🇦🇪',
+    region: 'Middle East',
+    status: 'restricted',
+    accent: '#9B5DE5',
+    tagline: 'Strict cybercrime and privacy laws—always ask before photographing people.',
+    publicSpaces: 'Iconic skylines and tourist attractions are fine for personal photos, provided no restricted sites are in frame.',
+    people: 'Photographing or sharing images of individuals (including accidents) without consent can lead to heavy fines or legal action.',
+    police: 'Never photograph police, military sites, royal palaces, courthouses, or airport security.',
+    drones: 'Recreational drone flying has frequently been suspended or tightly licensed; always verify current GCAA notices.',
+    commercial: 'Written permits and model releases are strictly enforced for commercial production.',
+    keyLaw: 'UAE Cybercrime Law (Federal Decree-Law No. 34 of 2021)',
+    tip: 'Keep portraits strictly consensual and avoid posting strangers online without permission.'
+  },
+  {
+    id: 'south-korea',
+    name: 'South Korea',
+    flag: '🇰🇷',
+    region: 'Asia',
+    status: 'strict',
+    accent: '#4361EE',
+    tagline: 'Modern camera-shutter rules protect public privacy closely.',
+    publicSpaces: 'Scenic cityscapes and palaces are popular, though tripods and commercial setups may require permission.',
+    people: 'Strong portrait-right expectations; phones sold in Korea even emit a shutter sound to deter covert photos.',
+    police: 'Avoid military installations, DMZ-adjacent restricted areas, and official security checkpoints.',
+    drones: 'Strictly regulated around Seoul and borders; permits via Drone One-Stop portal are required.',
+    commercial: 'Always secure written model releases for commercial or sponsored content.',
+    keyLaw: 'Act on Special Cases Concerning Sexual Crimes & Civil Act',
+    tip: 'Blurring faces of passersby in street vlogs and posts is a widely respected local norm.'
+  },
+  {
+    id: 'italy',
+    name: 'Italy',
+    flag: '🇮🇹',
+    region: 'Europe',
+    status: 'caution',
+    accent: '#FF5A5F',
+    tagline: 'Incredible heritage with special rules for cultural sites.',
+    publicSpaces: 'Streets and piazzas are open for personal shots, but Italy has limited Freedom of Panorama for some heritage sites.',
+    people: 'Publishing identifiable portraits requires consent unless connected to public events, news, or notable public figures.',
+    police: 'Avoid military facilities and active security operations.',
+    drones: 'EU EASA framework applies; major historic centers (like Rome, Florence, Venice) are heavily restricted no-fly zones.',
+    commercial: 'Commercial use of cultural heritage imagery often requires authorization and licensing fees.',
+    keyLaw: 'Italian Copyright Law & Cultural Heritage Code',
+    tip: 'Ask permission inside churches and museums—flash is almost always prohibited to protect artworks.'
+  },
+  {
+    id: 'mexico',
+    name: 'Mexico',
+    flag: '🇲🇽',
+    region: 'Americas',
+    status: 'caution',
+    accent: '#F72585',
+    tagline: 'Colourful architecture with archaeological permit requirements.',
+    publicSpaces: 'Street photography is widely enjoyed, but archaeological zones (like Chichén Itzá) charge fees for pro cameras/video.',
+    people: 'Ask permission before photographing indigenous communities or individuals, as consent is deeply respected.',
+    police: 'Avoid sensitive security checkpoints and military zones; stay aware of surroundings.',
+    drones: 'AFAC rules restrict drones near airports, crowds, and protected archaeological monuments.',
+    commercial: 'INAH permits are mandatory for commercial shoots at historic/archaeological sites.',
+    keyLaw: 'Federal Copyright Law (Art. 87) & INAH Regulations',
+    tip: 'Paying the small camera fee at ruins supports local conservation and keeps your shoot stress-free.'
+  },
+  {
+    id: 'sweden',
+    name: 'Sweden',
+    flag: '🇸🇪',
+    region: 'Europe',
+    status: 'open',
+    accent: '#00B4D8',
+    tagline: 'Open "Right to Roam" paired with EU privacy ethics.',
+    publicSpaces: 'Photography in public spaces is broadly permitted, supported by Allemansrätten (freedom to roam in nature).',
+    people: 'Taking photos in public is legal, though offensive photography (kränkande fotografering) in private settings is a crime.',
+    police: 'Allowed to document public events, but respect protected security zones (skyddsobjekt) marked with clear signs.',
+    drones: 'EU EASA rules apply; publishing aerial photos showing the horizon may need review under national security rules.',
+    commercial: 'Publishing someone’s image in advertising requires explicit consent under the Name and Image in Advertising Act.',
+    keyLaw: 'Penal Code (Offensive Photography) & EU GDPR',
+    tip: 'Watch for yellow/blue "Skyddsobjekt" signs—never photograph those protected sites.'
+  }
+]
+
+export const DAILY_TIPS = [
+  'Carry a simple digital or printed model release when shooting portraits you plan to sell or promote.',
+  'A smile and a quick gesture toward your camera diffuses 90% of street photography tension anywhere in the world.',
+  'If a security guard asks you to stop on private property, stay calm, step back to the public sidewalk, and know the boundary.',
+  'Check drone airspace apps BEFORE unfolding your propellers—historic sites, parks, and borders often hide no-fly zones.',
+  'Never photograph children without explicit consent from their parent or guardian, even in permissive countries.',
+  'Turn off flash in museums and heritage temples—intense light gradually damages ancient pigments and artworks.',
+  'In strict privacy countries like France, Germany, and UAE, shoot wide environmental silhouettes if you can’t ask for consent.',
+  'Back up your rights card offline before travelling—international roaming isn’t always available when you need quick facts.'
+]
+
+export const ETIQUETTE_SCRIPTS = [
+  {
+    id: 'approach',
+    title: 'Friendly Portrait Ask',
+    color: '#06D6A0',
+    context: 'When you spot someone wearing great style or working in an interesting light.',
+    script: '“Hi! I love the colours and light here. I’m a public photographer—would it be alright if I took one quick photo of you? I’m happy to show you right after!”'
+  },
+  {
+    id: 'security',
+    title: 'Private Property Guard',
+    color: '#FFB703',
+    context: 'When approached near a mall, café, or office plaza.',
+    script: '“Thanks for letting me know! I want to respect your property rules. Am I okay to step back onto the public sidewalk? I’ll keep the shot focused outside.”'
+  },
+  {
+    id: 'police',
+    title: 'Calm Public Encounter',
+    color: '#4361EE',
+    context: 'When an officer questions your camera in a public area.',
+    script: '“Hello officer, I’m just photographing the public area and staying completely out of your way. Am I breaking any law here? I’m happy to step back if needed.”'
+  },
+  {
+    id: 'delete',
+    title: 'Respectful Removal',
+    color: '#FF5A5F',
+    context: 'When a stranger looks uncomfortable after a candid street frame.',
+    script: '“I’m sorry if that made you uncomfortable! I’d be happy to delete that frame right now so you can have peace of mind.”'
+  }
+]
+
+export const QUIZ_QUESTIONS = [
+  {
+    q: 'In France, what does "Droit à l’image" generally protect?',
+    options: [
+      'A person’s right to control how their identifiable image is published',
+      'Free use of drones over every public monument',
+      'A photographer’s right to enter private homes',
+      'Unlimited flash photography inside museums'
+    ],
+    answer: 0,
+    explanation: 'France strongly protects a person’s right to their own image under Civil Code Article 9, especially for identifiable close-up portraits.'
+  },
+  {
+    q: 'You are in the USA on a public sidewalk taking a photo of a bank building. A guard says it’s illegal. Usually, what is true?',
+    options: [
+      'You must hand over your memory card immediately',
+      'Photographing what is visible from a public sidewalk is generally legal',
+      'Buildings over 5 stories require a federal permit',
+      'Only smartphones are allowed, never DSLR cameras'
+    ],
+    answer: 1,
+    explanation: 'Under the First Amendment, photographing objects and buildings in plain view from public spaces in the USA is generally legal.'
+  },
+  {
+    q: 'Which country strictly penalizes photographing strangers or accidents and sharing them online without consent under Cybercrime Law?',
+    options: ['United Kingdom', 'Australia', 'United Arab Emirates', 'United States'],
+    answer: 2,
+    explanation: 'The UAE enforces strict privacy and cybercrime rules; sharing photos of people or accidents without consent can lead to heavy fines.'
+  },
+  {
+    q: 'When is a signed Model Release MOST commonly required worldwide?',
+    options: [
+      'Taking a blurry sunset landscape',
+      'Using an identifiable person’s photo in commercial advertising',
+      'Photographing a public mountain range',
+      'Saving a personal vacation photo on your phone'
+    ],
+    answer: 1,
+    explanation: 'Commercial and promotional advertising almost universally requires written model releases for recognizable individuals.'
+  },
+  {
+    q: 'In Japan, what is the cultural and legal expectation around candid close-up portraits of strangers?',
+    options: [
+      'Strictly encouraged without asking',
+      'Only legal if using a flash',
+      'Respectful consent is strongly advised due to portrait rights (Shōzōken)',
+      'Always requires a government drone license'
+    ],
+    answer: 2,
+    explanation: 'Japan values personal privacy and recognizes Shōzōken (portrait rights); asking permission or blurring faces online is widely expected.'
+  },
+  {
+    q: 'In Canada, which province has notably stricter civil-code rules protecting a person’s image?',
+    options: ['Alberta', 'British Columbia', 'Quebec', 'Nova Scotia'],
+    answer: 2,
+    explanation: 'Quebec’s Civil Code gives strong protection to personal image rights, even requiring consent for many editorial publications.'
+  },
+  {
+    q: 'What should you ALWAYS do before flying a drone in a new country?',
+    options: [
+      'Fly above 400 meters for a clearer view',
+      'Check local airspace/registration rules and no-fly zones',
+      'Fly directly over crowds so people can see it',
+      'Remove the serial label for aerodynamics'
+    ],
+    answer: 1,
+    explanation: 'Drone laws vary sharply worldwide (DGCA, FAA, CAA, EASA, CASA). Always check registration, weight limits, and restricted airspace.'
+  },
+  {
+    q: 'In South Africa, why are drones strictly banned inside national parks?',
+    options: [
+      'Because GPS does not work in Africa',
+      'To protect wildlife from stress and prevent poaching surveillance',
+      'Because cameras cannot zoom there',
+      'They are only allowed on Tuesdays'
+    ],
+    answer: 1,
+    explanation: 'Drones disturb wildlife and pose security concerns related to anti-poaching efforts, so national parks ban them.'
+  },
+  {
+    q: 'What is "Freedom of Panorama" (Panoramafreiheit)?',
+    options: [
+      'A law allowing free panoramic camera apps',
+      'Permission to photograph buildings and public art permanently located in public spaces',
+      'A rule requiring every camera to shoot 16:9',
+      'Exemption from all airport security checks'
+    ],
+    answer: 1,
+    explanation: 'Freedom of Panorama allows photographers to capture and publish images of architecture or sculptures permanently displayed in public.'
+  },
+  {
+    q: 'What is the safest approach when photographing minors/children in public anywhere in the world?',
+    options: [
+      'Shoot close-ups secretly so they don’t look at the lens',
+      'Get clear consent from a parent or legal guardian first',
+      'Post immediately with their school name',
+      'Use a drone close to playgrounds'
+    ],
+    answer: 1,
+    explanation: 'Always obtain explicit consent from a parent or guardian before photographing identifiable children—both legally and ethically.'
+  },
+  {
+    q: 'In Sweden, what does a yellow-and-blue "Skyddsobjekt" sign indicate?',
+    options: [
+      'Best sunset viewpoint',
+      'Free Wi-Fi zone',
+      'A protected security site where photography is prohibited',
+      'Recommended tripod spot'
+    ],
+    answer: 2,
+    explanation: 'Skyddsobjekt signs mark sensitive defence, infrastructure, or government facilities where photographing is strictly prohibited.'
+  },
+  {
+    q: 'If you are photographing in a museum or temple and no flash is allowed, why is that rule in place?',
+    options: [
+      'To save the museum’s electricity bill',
+      'To protect delicate pigments, textiles, and artworks from light damage',
+      'Because cameras break near statues',
+      'To prevent phones from overheating'
+    ],
+    answer: 1,
+    explanation: 'Repeated camera flashes degrade light-sensitive paints, ancient fabrics, and historic artifacts over time.'
+  }
+]
+
+export const SCENARIO_OPTIONS = {
+  places: [
+    { id: 'street', label: 'Public Street / Park', icon: '🌳' },
+    { id: 'mall', label: 'Private Mall / Café', icon: '☕' },
+    { id: 'museum', label: 'Museum / Temple', icon: '🏛️' },
+    { id: 'transit', label: 'Airport / Station', icon: '✈️' },
+    { id: 'gov', label: 'Gov / Military Site', icon: '🛡️' },
+    { id: 'beach', label: 'Beach / Pool', icon: '🏖️' }
+  ],
+  subjects: [
+    { id: 'arch', label: 'Architecture / View', icon: '🏙️' },
+    { id: 'stranger', label: 'Strangers / Candid', icon: '🧑‍🎨' },
+    { id: 'child', label: 'Children / Minors', icon: '🧒' },
+    { id: 'police', label: 'Police / Officials', icon: '👮' },
+    { id: 'home', label: 'Inside Private Home', icon: '🏠' },
+    { id: 'brand', label: 'Brand / Product', icon: '🛍️' }
+  ],
+  purposes: [
+    { id: 'personal', label: 'Personal / Hobby', icon: '🎒' },
+    { id: 'social', label: 'Social / Portfolio', icon: '📱' },
+    { id: 'news', label: 'Journalism / News', icon: '📰' },
+    { id: 'commercial', label: 'Paid / Commercial', icon: '💼' }
+  ]
+}
+
+export function evaluateScenario(place, subject, purpose) {
+  if (subject === 'home') {
+    return {
+      level: 'red',
+      title: 'Stop — High Privacy Violation Risk',
+      summary: 'Photographing inside a private home or fenced yard—even from a public street—violates reasonable expectations of privacy in most countries.',
+      tips: [
+        'Reframe your shot to focus only on public street architecture.',
+        'If shooting a home interior or doorway feature, get written permission from the occupant.'
+      ]
+    }
+  }
+  if (subject === 'child') {
+    return {
+      level: 'red',
+      title: 'Ask Parent or Guardian First',
+      summary: 'Even in permissive countries, photographing identifiable minors without guardian consent creates serious legal, platform, and safety risks.',
+      tips: [
+        'Approach the parent/guardian warmly and explain your purpose before lifting the camera.',
+        'For wide street scenes, keep faces unidentifiable or shoot silhouettes from behind.'
+      ]
+    }
+  }
+  if (place === 'gov') {
+    return {
+      level: 'red',
+      title: 'Restricted — Check Security Signs',
+      summary: 'Military installations, border zones, courthouses, and sensitive government sites are heavily restricted in nearly every region.',
+      tips: [
+        'Look for "No Photography" or "Skyddsobjekt" signage before taking a shot.',
+        'Never photograph security checkpoints, gates, or access badges.'
+      ]
+    }
+  }
+  if (purpose === 'commercial' && (subject === 'stranger' || subject === 'brand' || place === 'museum' || place === 'mall')) {
+    return {
+      level: 'amber',
+      title: 'Releases or Permits Required',
+      summary: 'Commercial/paid work almost always requires signed model releases, property releases, or venue permits worldwide.',
+      tips: [
+        'Use Photora’s Release Builder tab to prepare a clean model/property release.',
+        'For brands and logos, avoid implying endorsement without written authorization.'
+      ]
+    }
+  }
+  if (place === 'mall' || place === 'museum' || place === 'transit') {
+    return {
+      level: 'amber',
+      title: 'Ask Venue Staff / Check Rules',
+      summary: 'These spaces often have private property rules, tripod bans, flash restrictions, or security policies—even if open to the public.',
+      tips: [
+        'Turn off flash inside museums and temples to protect artworks.',
+        'If asked to stop by staff, comply politely and step back to a public sidewalk if needed.'
+      ]
+    }
+  }
+  if (subject === 'police') {
+    return {
+      level: 'amber',
+      title: 'Legal in Many Places — Stay Safe',
+      summary: 'Filming public officials is protected in places like the US, UK, Canada, and Australia, but restricted in UAE and near sensitive sites.',
+      tips: [
+        'Keep a respectful distance and never interfere with active duties.',
+        'Check your specific country card in the World Atlas before shooting.'
+      ]
+    }
+  }
+  if (place === 'beach' && subject === 'stranger') {
+    return {
+      level: 'amber',
+      title: 'Be Extra Respectful of Privacy',
+      summary: 'While public beaches may technically allow photos, people in swimwear have heightened privacy sensitivity worldwide.',
+      tips: [
+        'Avoid telephoto shots focused on individuals; stick to wide scenic horizons.',
+        'Ask permission directly if a person is the main subject of your frame.'
+      ]
+    }
+  }
+  if (subject === 'stranger' && (purpose === 'social' || purpose === 'commercial')) {
+    return {
+      level: 'amber',
+      title: 'Proceed With Consent Awareness',
+      summary: 'In strict privacy nations (France, Germany, UAE, South Korea, Quebec), posting identifiable strangers online requires consent.',
+      tips: [
+        'Ask for a quick yes—or use wider framing / silhouettes when shooting candidly.',
+        'Offer to delete the frame immediately if someone looks uncomfortable.'
+      ]
+    }
+  }
+  return {
+    level: 'green',
+    title: 'Generally Good to Shoot!',
+    summary: 'In most countries, capturing this subject from a public area for this purpose is legally permitted and widely welcomed.',
+    tips: [
+      'Always respect local signage, cultural norms, and personal space.',
+      'Be cautious with drones—verify local airspace maps separately.'
+    ]
+  }
+}
