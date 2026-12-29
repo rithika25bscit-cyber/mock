@@ -22,7 +22,10 @@ const NAV_ITEMS = [
 
 export default function App() {
   const [tab, setTab] = useState('home')
-  const [dark, setDark] = useState(() => localStorage.getItem('photora_theme') === 'dark')
+  const [dark, setDark] = useState(() => {
+    const saved = localStorage.getItem('photora_theme')
+    return saved ? saved === 'dark' : true
+  })
   const [savedIds, setSavedIds] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('photora_saved') || '["usa","india"]')
