@@ -220,6 +220,7 @@ export default function App() {
             onToggleSave={handleToggleSave}
             onSelectCountry={setSelectedCountry}
             onNavigate={handleNavigate}
+            onCopy={handleCopy}
           />
         )}
 

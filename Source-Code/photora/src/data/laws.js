@@ -27,6 +27,151 @@ export const STATUS_META = {
 
 export const REGIONS = ['All', 'Americas', 'Europe', 'Asia', 'Oceania', 'Africa', 'Middle East']
 
+export const LIBRARY_CATEGORIES = ['All', 'National Laws', 'Privacy & Rights', 'Drones & Aviation', 'Copyright & Ethics']
+
+export const LEGAL_LIBRARY = [
+  {
+    id: 'wipo-berne',
+    title: 'Berne Convention (Copyright)',
+    category: 'Copyright & Ethics',
+    region: 'Global',
+    color: '#8B5CF6',
+    citation: 'WIPO — Berne Convention for the Protection of Literary and Artistic Works',
+    summary: 'International foundation protecting automatic copyright ownership of original photographs across 180+ countries.',
+    url: 'https://www.wipo.int/treaties/en/ip/berne/'
+  },
+  {
+    id: 'un-udhr',
+    title: 'Universal Declaration of Human Rights',
+    category: 'Privacy & Rights',
+    region: 'Global',
+    color: '#10B981',
+    citation: 'UN — Articles 12 (Privacy) & 19 (Expression)',
+    summary: 'Global human-rights baseline balancing freedom of expression and documentation with personal privacy.',
+    url: 'https://www.un.org/en/about-us/universal-declaration-of-human-rights'
+  },
+  {
+    id: 'gdpr-eu',
+    title: 'EU GDPR Official Portal',
+    category: 'Privacy & Rights',
+    region: 'Europe',
+    color: '#3B82F6',
+    citation: 'Regulation (EU) 2016/679',
+    summary: 'Official European Union guide to personal data, identifiable photographs, and lawful consent requirements.',
+    url: 'https://gdpr.eu/'
+  },
+  {
+    id: 'usa-congress',
+    title: 'U.S. Constitution — First Amendment',
+    category: 'National Laws',
+    region: 'Americas',
+    color: '#3B82F6',
+    citation: 'Constitution Annotated — Amendment I',
+    summary: 'Official Library of Congress reference for free speech, press, and public documentation principles in the United States.',
+    url: 'https://constitution.congress.gov/constitution/amendment-1/'
+  },
+  {
+    id: 'india-code',
+    title: 'India Code — Official Central Acts',
+    category: 'National Laws',
+    region: 'Asia',
+    color: '#10B981',
+    citation: 'Legislative Department, Government of India',
+    summary: 'Official repository of Indian laws including constitutional rights, IT Act provisions, and Official Secrets rules.',
+    url: 'https://www.indiacode.nic.in/'
+  },
+  {
+    id: 'uk-gov',
+    title: 'UK Legislation Portal',
+    category: 'National Laws',
+    region: 'Europe',
+    color: '#60A5FA',
+    citation: 'The National Archives — legislation.gov.uk',
+    summary: 'Official source for UK statutes including the Human Rights Act, Data Protection Act, and Copyright Act.',
+    url: 'https://www.legislation.gov.uk/'
+  },
+  {
+    id: 'france-legifrance',
+    title: 'Légifrance — French Civil Code',
+    category: 'National Laws',
+    region: 'Europe',
+    color: '#8B5CF6',
+    citation: 'Code Civil — Article 9 (Respect de la vie privée)',
+    summary: 'Official French law portal documenting privacy and image-right protections (“Droit à l’image”).',
+    url: 'https://www.legifrance.gouv.fr/'
+  },
+  {
+    id: 'germany-kug',
+    title: 'Germany — KunstUrhG §22–23',
+    category: 'National Laws',
+    region: 'Europe',
+    color: '#A78BFA',
+    citation: 'Gesetze im Internet — Federal Ministry of Justice',
+    summary: 'Official German statutory text governing portrait consent (“Recht am eigenen Bild”) and public exceptions.',
+    url: 'https://www.gesetze-im-internet.de/kunsturhg/'
+  },
+  {
+    id: 'faa-drones',
+    title: 'FAA DroneZone (USA)',
+    category: 'Drones & Aviation',
+    region: 'Americas',
+    color: '#00E5A0',
+    citation: 'Federal Aviation Administration — UAS Rules',
+    summary: 'Official U.S. portal for recreational TRUST guidance, drone registration, and controlled airspace authorizations.',
+    url: 'https://www.faa.gov/uas'
+  },
+  {
+    id: 'dgca-india',
+    title: 'DGCA Digital Sky (India)',
+    category: 'Drones & Aviation',
+    region: 'Asia',
+    color: '#10B981',
+    citation: 'Directorate General of Civil Aviation — India',
+    summary: 'Official Indian drone registration (UIN), pilot certification, and Green/Yellow/Red airspace map portal.',
+    url: 'https://digitalsky.dgca.gov.in/'
+  },
+  {
+    id: 'caa-uk',
+    title: 'UK CAA Drone Code',
+    category: 'Drones & Aviation',
+    region: 'Europe',
+    color: '#3B82F6',
+    citation: 'Civil Aviation Authority — United Kingdom',
+    summary: 'Official Flyer ID, Operator ID, altitude limits, and safe flying rules for the UK.',
+    url: 'https://register-drones.caa.co.uk/drone-code'
+  },
+  {
+    id: 'easa-eu',
+    title: 'EASA Drone Rules (Europe)',
+    category: 'Drones & Aviation',
+    region: 'Europe',
+    color: '#60A5FA',
+    citation: 'European Union Aviation Safety Agency',
+    summary: 'Harmonized Open, Specific, and Certified drone categories across European Union member states.',
+    url: 'https://www.easa.europa.eu/en/domains/drones-air-mobility'
+  },
+  {
+    id: 'creative-commons',
+    title: 'Creative Commons Licensing',
+    category: 'Copyright & Ethics',
+    region: 'Global',
+    color: '#10B981',
+    citation: 'Creative Commons — Open License Suite',
+    summary: 'Clear framework for sharing photographs openly with attribution, non-commercial, or remix conditions.',
+    url: 'https://creativecommons.org/share-your-work/'
+  },
+  {
+    id: 'nppa-ethics',
+    title: 'NPPA Code of Ethics',
+    category: 'Copyright & Ethics',
+    region: 'Global',
+    color: '#8B5CF6',
+    citation: 'National Press Photographers Association',
+    summary: 'Trusted global ethics standard promoting accuracy, dignity, and respect when documenting people and events.',
+    url: 'https://nppa.org/resources/code-ethics'
+  }
+]
+
 export const REAL_LIFE_SITUATIONS = [
   {
     id: 1,
