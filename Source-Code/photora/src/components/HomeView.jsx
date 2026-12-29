@@ -11,7 +11,6 @@ import {
   Landmark,
   Lightbulb,
   LogOut,
-  Plane,
   Play,
   Search,
   Shield,
@@ -27,63 +26,63 @@ import { COUNTRIES, DAILY_TIPS, QUIZ_QUESTIONS, STATUS_META } from '../data/laws
 const CATEGORIES = [
   {
     id: 'street',
-    label: 'Street & Public',
+    label: 'Street',
     icon: Camera,
     color: '#3B82F6',
-    gradient: 'linear-gradient(135deg, rgba(11,18,36,0.88), rgba(37,99,235,0.88))',
-    summary: 'Open sidewalks, plazas, parks, and architecture rules worldwide.',
-    rule: 'In most open countries (US, UK, Australia, Sweden), anything visible from public land is generally fine to photograph.',
+    gradient: 'linear-gradient(135deg, #2563EB, #06B6D4)',
+    summary: 'Sidewalks, architecture, candid scenes & city life.',
+    rule: 'In most open countries (USA, UK, Australia, Sweden), scenes visible from public streets are generally legal to photograph.',
     target: 'atlas'
+  },
+  {
+    id: 'public-events',
+    label: 'Public Events',
+    icon: Landmark,
+    color: '#10B981',
+    gradient: 'linear-gradient(135deg, #059669, #34D399)',
+    summary: 'Festivals, parades, street markets & live crowds.',
+    rule: 'Public events are lively and camera-friendly—keep walkways clear and ask vendors or performers before shooting close-ups.',
+    target: 'scenario'
   },
   {
     id: 'privacy',
-    label: 'Privacy & Portraits',
+    label: 'Privacy',
     icon: Users,
     color: '#8B5CF6',
-    gradient: 'linear-gradient(135deg, rgba(24,14,48,0.88), rgba(124,58,237,0.88))',
-    summary: 'Consent rules for candid portraits, crowds, and minors.',
-    rule: 'France, Germany, UAE, South Korea, and Quebec strictly protect identifiable image rights—ask before posting close-ups.',
-    target: 'scenario'
+    gradient: 'linear-gradient(135deg, #7C3AED, #C084FC)',
+    summary: 'Portraits, personal space, homes & child consent.',
+    rule: 'Never zoom into private homes or photograph children without guardian consent. Ask first in strict nations like France and Germany.',
+    target: 'rights'
   },
   {
-    id: 'drones',
-    label: 'Drones & Aerial',
-    icon: Plane,
-    color: '#10B981',
-    gradient: 'linear-gradient(135deg, rgba(6,34,26,0.88), rgba(16,185,129,0.88))',
-    summary: 'Registration, height caps, and no-fly zones.',
-    rule: 'Always check local aviation portals (FAA, DGCA, CAA, EASA, CASA) and stay away from airports, crowds, and wildlife parks.',
-    target: 'atlas'
+    id: 'social-media',
+    label: 'Social Media',
+    icon: Sparkles,
+    color: '#0EA5E9',
+    gradient: 'linear-gradient(135deg, #0284C7, #6366F1)',
+    summary: 'Posting, tagging, copyright & online etiquette.',
+    rule: 'Respect people’s image rights before posting identifiable faces online—especially in UAE, South Korea, Japan, and the EU.',
+    target: 'rights'
   },
   {
-    id: 'police',
-    label: 'Police & Security',
+    id: 'restriction',
+    label: 'Restriction',
     icon: Shield,
-    color: '#60A5FA',
-    gradient: 'linear-gradient(135deg, rgba(15,23,42,0.92), rgba(59,130,246,0.86))',
-    summary: 'Filming officials, borders, and restricted installations.',
-    rule: 'Keep a safe non-obstructive distance and avoid military bases, borders, and marked "No Photography" zones.',
-    target: 'atlas'
+    color: '#6366F1',
+    gradient: 'linear-gradient(135deg, #1E1B4B, #7C3AED)',
+    summary: 'Airports, hospitals, military & no-photo zones.',
+    rule: 'Never photograph airport security checkpoints, hospital patients, borders, or areas marked “No Photography” or “Skyddsobjekt”.',
+    target: 'rights'
   },
   {
     id: 'commercial',
-    label: 'Commercial & Releases',
+    label: 'Commercial',
     icon: FileText,
     color: '#00E5A0',
-    gradient: 'linear-gradient(135deg, rgba(37,99,235,0.86), rgba(16,185,129,0.86))',
-    summary: 'Model releases, property permits, and paid campaigns.',
-    rule: 'Commercial advertising almost always requires written model/property releases for recognizable people and private brands.',
+    gradient: 'linear-gradient(135deg, #2563EB, #10B981)',
+    summary: 'Paid ads, brands, permits & model releases.',
+    rule: 'Using identifiable people or private venues in paid advertising almost always requires a signed model or property release.',
     target: 'release'
-  },
-  {
-    id: 'heritage',
-    label: 'Museums & Heritage',
-    icon: Landmark,
-    color: '#A78BFA',
-    gradient: 'linear-gradient(135deg, rgba(30,27,75,0.9), rgba(139,92,246,0.86))',
-    summary: 'Flash bans, tripod rules, and cultural monument permits.',
-    rule: 'Turn off flash inside museums and temples to protect pigments, and pay camera/tripod fees at heritage ruins.',
-    target: 'scenario'
   }
 ]
 
