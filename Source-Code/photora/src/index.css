@@ -2197,3 +2197,26 @@ button, input, select, textarea {
   background: rgba(16, 185, 129, 0.14);
   color: #10b981;
 }
+
+/* 10-Question Quiz Review List */
+.quiz-review-list {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 10px;
+}
+.quiz-review-item {
+  border-radius: 13px;
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+.quiz-review-item.rev-correct {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.08);
+}
+.quiz-review-item.rev-wrong {
+  border-color: rgba(139, 92, 246, 0.35);
+  background: rgba(139, 92, 246, 0.08);
+}

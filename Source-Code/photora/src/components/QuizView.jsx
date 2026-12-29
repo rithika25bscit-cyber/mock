@@ -1,28 +1,57 @@
-import { useState } from 'react'
-import { Award, CheckCircle2, Flame, RotateCcw, Sparkles, XCircle } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { Award, CheckCircle2, Flame, RotateCcw, Share2, Sparkles, XCircle } from 'lucide-react'
 import { QUIZ_QUESTIONS } from '../data/laws.js'
 
 const BADGES = [
-  { min: 40, name: 'Street Scholar', color: '#06D6A0', icon: '📸' },
-  { min: 80, name: 'Privacy Pro', color: '#00B4D8', icon: '🛡️' },
-  { min: 140, name: 'Global Shutter', color: '#FFB703', icon: '🌍' },
-  { min: 220, name: 'Legal Legend', color: '#F72585', icon: '🏆' }
+  { min: 40, name: 'Street Scholar', color: '#10B981', icon: '📸' },
+  { min: 80, name: 'Privacy Pro', color: '#3B82F6', icon: '🛡️' },
+  { min: 140, name: 'Global Shutter', color: '#8B5CF6', icon: '🌍' },
+  { min: 220, name: 'Legal Legend', color: '#00E5A0', icon: '🏆' }
 ]
 
+const QUIZ_LENGTH = 10
+
 export function QuizView({ xp, onAddXp }) {
+  const [round, setRound] = useState(0)
   const [index, setIndex] = useState(0)
   const [picked, setPicked] = useState(null)
   const [score, setScore] = useState(0)
   const [streak, setStreak] = useState(0)
+  const [history, setHistory] = useState([]) // [{ q, picked, answer, explanation, correct }]
   const [finished, setFinished] = useState(false)
 
-  const current = QUIZ_QUESTIONS[index]
-  const progress = ((index + (finished ? 1 : 0)) / QUIZ_QUESTIONS.length) * 100
+  const questions = useMemo(() => {
+    const start = (round * 2) % QUIZ_QUESTIONS.length
+    const rotated = [...QUIZ_QUESTIONS.slice(start), ...QUIZ_QUESTIONS.slice(0, start)]
+    return rotated.slice(0, QUIZ_LENGTH)
+  }, [round])
+
+  const current = questions[index]
+  const progress = ((index + (finished ? 1 : 0)) / QUIZ_LENGTH) * 100
+  const accuracy = Math.round((score / QUIZ_LENGTH) * 100)
+
+  function getGrade() {
+    if (score >= 9) return { title: 'Legal Legend!', emoji: '🏆', color: '#00E5A0' }
+    if (score >= 7) return { title: 'Privacy Pro!', emoji: '🌟', color: '#10B981' }
+    if (score >= 5) return { title: 'Street Scholar!', emoji: '📸', color: '#3B82F6' }
+    return { title: 'Keep Exploring!', emoji: '🚀', color: '#8B5CF6' }
+  }
 
   function handlePick(optIdx) {
     if (picked !== null) return
+    const isCorrect = optIdx === current.answer
     setPicked(optIdx)
-    if (optIdx === current.answer) {
+    setHistory((prev) => [
+      ...prev,
+      {
+        q: current.q,
+        picked: current.options[optIdx],
+        correctOption: current.options[current.answer],
+        explanation: current.explanation,
+        isCorrect
+      }
+    ])
+    if (isCorrect) {
       setScore((s) => s + 1)
       setStreak((st) => st + 1)
       onAddXp(20)
@@ -32,7 +61,7 @@ export function QuizView({ xp, onAddXp }) {
   }
 
   function handleNext() {
-    if (index + 1 >= QUIZ_QUESTIONS.length) {
+    if (index + 1 >= QUIZ_LENGTH) {
       setFinished(true)
     } else {
       setIndex((i) => i + 1)
@@ -41,25 +70,46 @@ export function QuizView({ xp, onAddXp }) {
   }
 
   function handleRestart() {
+    setRound((r) => r + 1)
     setIndex(0)
     setPicked(null)
     setScore(0)
     setStreak(0)
+    setHistory([])
     setFinished(false)
   }
+
+  async function handleShareScore() {
+    const text = `📸 I scored ${score}/${QUIZ_LENGTH} (${accuracy}%) on the Photora 10-Question Photography Law Quiz! #Photora #KnowYourRights`
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'Photora Quiz Score', text })
+        return
+      } catch (err) {
+        if (err?.name === 'AbortError') return
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      // Ignore clipboard failure silently
+    }
+  }
+
+  const grade = getGrade()
 
   return (
     <div>
       <div className="section-head" style={{ marginTop: 4 }}>
         <div>
-          <h1 style={{ fontSize: '2rem' }}>Legal Awareness Quiz Arena</h1>
+          <h1 style={{ fontSize: '2rem' }}>10-Question Legal Awareness Quiz</h1>
           <p className="muted" style={{ marginTop: 4 }}>
-            Answer real-world photography law questions and earn +20 XP for every correct answer.
+            Test your knowledge with instant score tracking, explanations, and full review at the end.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <span className="xp-chip"><Flame size={15} /> Streak: {streak}</span>
-          <span className="xp-chip" style={{ background: 'rgba(123,44,191,0.14)', color: '#7B2CBF' }}>
+          <span className="xp-chip" style={{ background: 'rgba(139,92,246,0.16)', borderColor: 'rgba(139,92,246,0.34)', color: '#a78bfa' }}>
             <Sparkles size={15} /> Total: {xp} XP
           </span>
         </div>
@@ -68,28 +118,71 @@ export function QuizView({ xp, onAddXp }) {
       <div className="grid-2" style={{ alignItems: 'start' }}>
         <div className="card">
           {finished ? (
-            <div style={{ textAlign: 'center', padding: '24px 12px' }}>
-              <div style={{ fontSize: '3.4rem', marginBottom: 8 }}>🎉</div>
-              <h2 style={{ fontSize: '1.8rem' }}>Quiz Complete!</h2>
-              <p className="muted" style={{ marginTop: 8, fontSize: '1rem' }}>
-                You scored <strong>{score} / {QUIZ_QUESTIONS.length}</strong> and earned{' '}
-                <strong>{score * 20} XP</strong> this round!
-              </p>
-              <button className="btn btn-primary" style={{ marginTop: 22 }} onClick={handleRestart}>
-                <RotateCcw size={16} /> Play Again
-              </button>
+            <div>
+              <div style={{ textAlign: 'center', padding: '14px 8px 20px' }}>
+                <div style={{ fontSize: '3.2rem', marginBottom: 6 }}>{grade.emoji}</div>
+                <h2 style={{ fontSize: '1.85rem', color: grade.color }}>{grade.title}</h2>
+                <p className="muted" style={{ marginTop: 8, fontSize: '1rem' }}>
+                  You scored <strong>{score} / {QUIZ_LENGTH}</strong> ({accuracy}% accuracy) and earned{' '}
+                  <strong>{score * 20} XP</strong>!
+                </p>
+
+                <div className="progress-track" style={{ maxWidth: 320, margin: '16px auto' }}>
+                  <div className="progress-fill" style={{ width: `${accuracy}%` }} />
+                </div>
+
+                <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
+                  <button className="btn btn-primary" onClick={handleRestart}>
+                    <RotateCcw size={16} /> Play Again
+                  </button>
+                  <button className="btn btn-mint" onClick={handleShareScore}>
+                    <Share2 size={16} /> Share Score
+                  </button>
+                </div>
+              </div>
+
+              <div className="quiz-review-list">
+                <h3 style={{ fontSize: '1.08rem', marginBottom: 8 }}>Answer Explanations Review</h3>
+                {history.map((item, i) => (
+                  <div
+                    key={i}
+                    className={`quiz-review-item ${item.isCorrect ? 'rev-correct' : 'rev-wrong'}`}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+                      {item.isCorrect ? (
+                        <CheckCircle2 size={17} color="#10B981" style={{ flexShrink: 0, marginTop: 2 }} />
+                      ) : (
+                        <XCircle size={17} color="#8B5CF6" style={{ flexShrink: 0, marginTop: 2 }} />
+                      )}
+                      <div>
+                        <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>
+                          Q{i + 1}. {item.q}
+                        </div>
+                        {!item.isCorrect && (
+                          <div style={{ fontSize: '0.8rem', color: '#a78bfa', marginTop: 3 }}>
+                            Your answer: {item.picked} • Correct: <strong>{item.correctOption}</strong>
+                          </div>
+                        )}
+                        <div className="muted" style={{ fontSize: '0.81rem', lineHeight: 1.45, marginTop: 4 }}>
+                          {item.explanation}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           ) : (
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', fontWeight: 700 }}>
-                <span className="muted">Question {index + 1} of {QUIZ_QUESTIONS.length}</span>
-                <span style={{ color: 'var(--indigo)' }}>Score: {score}</span>
+                <span className="muted">Question {index + 1} of {QUIZ_LENGTH}</span>
+                <span style={{ color: '#10B981' }}>Score: {score} / {index + (picked !== null ? 1 : 0)}</span>
               </div>
               <div className="progress-track">
                 <div className="progress-fill" style={{ width: `${progress}%` }} />
               </div>
 
-              <h2 style={{ fontSize: '1.3rem', lineHeight: 1.38, marginBottom: 18 }}>{current.q}</h2>
+              <h2 style={{ fontSize: '1.28rem', lineHeight: 1.38, marginBottom: 18 }}>{current.q}</h2>
 
               <div style={{ display: 'grid', gap: 10 }}>
                 {current.options.map((opt, i) => {
@@ -112,16 +205,17 @@ export function QuizView({ xp, onAddXp }) {
                     marginTop: 18,
                     padding: 15,
                     borderRadius: 14,
-                    background: picked === current.answer ? 'rgba(6,214,160,0.14)' : 'rgba(255,90,95,0.13)',
+                    background: picked === current.answer ? 'rgba(16,185,129,0.14)' : 'rgba(139,92,246,0.14)',
+                    border: `1px solid ${picked === current.answer ? 'rgba(16,185,129,0.34)' : 'rgba(139,92,246,0.34)'}`,
                     display: 'flex',
                     gap: 10,
                     alignItems: 'flex-start'
                   }}
                 >
                   {picked === current.answer ? (
-                    <CheckCircle2 size={20} color="#06D6A0" style={{ flexShrink: 0, marginTop: 2 }} />
+                    <CheckCircle2 size={20} color="#10B981" style={{ flexShrink: 0, marginTop: 2 }} />
                   ) : (
-                    <XCircle size={20} color="#FF5A5F" style={{ flexShrink: 0, marginTop: 2 }} />
+                    <XCircle size={20} color="#8B5CF6" style={{ flexShrink: 0, marginTop: 2 }} />
                   )}
                   <div style={{ fontSize: '0.9rem', lineHeight: 1.5 }}>
                     <strong>{picked === current.answer ? 'Spot on! +20 XP' : 'Not quite!'}</strong>{' '}
@@ -132,7 +226,7 @@ export function QuizView({ xp, onAddXp }) {
 
               {picked !== null && (
                 <button className="btn btn-primary" style={{ marginTop: 16 }} onClick={handleNext}>
-                  {index + 1 >= QUIZ_QUESTIONS.length ? 'See Results' : 'Next Question →'}
+                  {index + 1 >= QUIZ_LENGTH ? 'See Score & Review →' : 'Next Question →'}
                 </button>
               )}
             </div>
@@ -141,7 +235,7 @@ export function QuizView({ xp, onAddXp }) {
 
         <div className="card">
           <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-            <Award size={20} color="#FFB703" /> Your Awareness Badges
+            <Award size={20} color="#10B981" /> Your Awareness Badges
           </h3>
           <div style={{ display: 'grid', gap: 10 }}>
             {BADGES.map((b) => {
