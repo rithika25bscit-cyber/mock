@@ -225,20 +225,74 @@ export const CALM_STEPS = [
 
 export const MYTHS_FACTS = [
   {
-    myth: '“A mall guard can force me to hand over my memory card.”',
+    id: 1,
+    myth: 'A mall guard can force me to hand over my memory card.',
+    isTrue: false,
+    verdict: 'Myth',
     fact: 'Generally FALSE. Private staff can ask you to stop shooting or leave the property, not seize your gear or force deletion.'
   },
   {
-    myth: '“If I take a photo on a public street, I can sell it for any ad.”',
+    id: 2,
+    myth: 'If I take a photo on a public street, I can sell it for any ad.',
+    isTrue: false,
+    verdict: 'Myth',
     fact: 'Generally FALSE. Commercial ads almost always require signed model or property releases from identifiable people.'
   },
   {
-    myth: '“No-flash signs in museums are just to be annoying.”',
+    id: 3,
+    myth: 'You automatically own copyright to your original photo the moment you shoot it.',
+    isTrue: true,
+    verdict: 'Fact',
+    fact: 'TRUE in most countries. Under international copyright norms (Berne Convention), ownership starts the instant you capture the frame.'
+  },
+  {
+    id: 4,
+    myth: 'No-flash signs in museums are just to be annoying.',
+    isTrue: false,
+    verdict: 'Myth',
     fact: 'FALSE. Intense camera flashes gradually fade ancient pigments, textiles, and priceless historic paintings.'
   },
   {
-    myth: '“Drones follow the exact same rules as handheld cameras.”',
+    id: 5,
+    myth: 'Drones follow the exact same rules as handheld cameras.',
+    isTrue: false,
+    verdict: 'Myth',
     fact: 'FALSE. Aviation authorities (FAA, DGCA, CAA, EASA, CASA) regulate drone weight, altitude, crowds, and no-fly zones.'
+  },
+  {
+    id: 6,
+    myth: 'Always ask a parent or guardian before photographing identifiable children.',
+    isTrue: true,
+    verdict: 'Fact',
+    fact: 'TRUE. Even in permissive public spaces, obtaining guardian consent protects child privacy, safety, and your legal standing.'
+  },
+  {
+    id: 7,
+    myth: 'Standing on a public sidewalk makes it legal to zoom into a stranger’s bedroom window.',
+    isTrue: false,
+    verdict: 'Myth',
+    fact: 'FALSE. People have a strong legal expectation of privacy inside their own homes—zooming inside violates privacy laws.'
+  },
+  {
+    id: 8,
+    myth: 'Private cafés and malls can set their own photography rules inside.',
+    isTrue: true,
+    verdict: 'Fact',
+    fact: 'TRUE. Even when open to shoppers, private venues can ban tripods, commercial shoots, or photography altogether.'
+  },
+  {
+    id: 9,
+    myth: 'Posting a photo of a car accident victim online is legal everywhere because it happened outdoors.',
+    isTrue: false,
+    verdict: 'Myth',
+    fact: 'FALSE. Sharing accident victims violates privacy and dignity and carries severe fines under cybercrime laws (e.g., UAE) and other statutes.'
+  },
+  {
+    id: 10,
+    myth: 'In strict privacy countries like France and Germany, close-up street portraits usually need consent before publishing.',
+    isTrue: true,
+    verdict: 'Fact',
+    fact: 'TRUE. Laws like France’s “Droit à l’image” and Germany’s “Recht am eigenen Bild” strongly protect identifiable image publication.'
   }
 ]
 

@@ -1,9 +1,39 @@
 import { useState } from 'react'
-import { AlertOctagon, ArrowRight, Camera, CheckCircle2, Copy, Lock, ShieldCheck, Sparkles, UserCheck, XCircle } from 'lucide-react'
+import { AlertOctagon, ArrowRight, Camera, CheckCircle2, Copy, Eye, Lock, RotateCcw, ShieldCheck, Sparkles, UserCheck, XCircle } from 'lucide-react'
 import { CALM_STEPS, KNOW_YOUR_RIGHTS, MYTHS_FACTS, SENSITIVE_ZONES } from '../data/laws.js'
 
-export function RightsView({ onNavigate, onCopy }) {
+export function RightsView({ onNavigate, onCopy, onAddXp }) {
   const [zoneFilter, setZoneFilter] = useState('all')
+  const [guesses, setGuesses] = useState({}) // { [id]: 'myth' | 'fact' }
+
+  const answeredCount = Object.keys(guesses).length
+  const correctCount = MYTHS_FACTS.filter((item) => {
+    const g = guesses[item.id]
+    if (!g) return false
+    return (g === 'fact') === item.isTrue
+  }).length
+  const pct = Math.round((answeredCount / MYTHS_FACTS.length) * 100)
+
+  function handleGuess(item, choice) {
+    if (guesses[item.id]) return
+    setGuesses((prev) => ({ ...prev, [item.id]: choice }))
+    const isCorrect = (choice === 'fact') === item.isTrue
+    if (isCorrect && onAddXp) {
+      onAddXp(10)
+    }
+  }
+
+  function handleRevealAll() {
+    const next = {}
+    MYTHS_FACTS.forEach((item) => {
+      next[item.id] = item.isTrue ? 'fact' : 'myth'
+    })
+    setGuesses(next)
+  }
+
+  function handleResetMyths() {
+    setGuesses({})
+  }
 
   const quickCardText = `PHOTORA — KNOW YOUR RIGHTS QUICK SUMMARY
 1. Public View: In many countries, openly visible public scenes are legal to shoot.
@@ -55,8 +85,8 @@ export function RightsView({ onNavigate, onCopy }) {
             <div className="lbl">Calm Steps</div>
           </div>
           <div className="stat-glass">
-            <div className="num">4</div>
-            <div className="lbl">Myths Busted</div>
+            <div className="num">10</div>
+            <div className="lbl">Myths & Facts</div>
           </div>
         </div>
       </section>
@@ -173,28 +203,91 @@ export function RightsView({ onNavigate, onCopy }) {
       </div>
 
       <div className="section-head">
-        <h2>Common Myths vs. Facts</h2>
+        <div>
+          <h2>Interactive Myths vs. Facts (10)</h2>
+          <span className="muted" style={{ fontSize: '0.88rem' }}>
+            Tap <strong>Myth</strong> or <strong>Fact</strong> on each card to reveal the truth and earn +10 XP!
+          </span>
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          <span className="xp-chip">
+            Score: {correctCount} / {MYTHS_FACTS.length}
+          </span>
+          <button className="btn btn-soft" style={{ padding: '8px 14px', fontSize: '0.82rem' }} onClick={handleRevealAll}>
+            <Eye size={14} /> Reveal All
+          </button>
+          <button className="btn btn-soft" style={{ padding: '8px 14px', fontSize: '0.82rem' }} onClick={handleResetMyths}>
+            <RotateCcw size={14} /> Reset
+          </button>
+        </div>
+      </div>
+
+      <div className="progress-track" style={{ marginTop: 0 }}>
+        <div className="progress-fill" style={{ width: `${pct}%` }} />
       </div>
 
       <div className="grid-2">
-        {MYTHS_FACTS.map((item, i) => (
-          <div key={i} className="card myth-card">
-            <div className="myth-row">
-              <XCircle size={18} color="#8B5CF6" style={{ flexShrink: 0, marginTop: 2 }} />
-              <div>
-                <span className="myth-tag myth-tag-myth">Myth</span>
-                <p style={{ fontWeight: 700, fontSize: '0.92rem', marginTop: 2 }}>{item.myth}</p>
+        {MYTHS_FACTS.map((item) => {
+          const guess = guesses[item.id]
+          const isCorrect = guess ? (guess === 'fact') === item.isTrue : false
+          return (
+            <article
+              key={item.id}
+              className={`card myth-interactive-card ${guess ? (isCorrect ? 'myth-correct' : 'myth-wrong') : ''}`}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <span className="sit-num">#{String(item.id).padStart(2, '0')}</span>
+                {guess && (
+                  <span
+                    className="myth-tag"
+                    style={
+                      item.isTrue
+                        ? { background: 'rgba(16,185,129,0.2)', color: '#10b981' }
+                        : { background: 'rgba(139,92,246,0.2)', color: '#a78bfa' }
+                    }
+                  >
+                    {item.verdict}
+                  </span>
+                )}
               </div>
-            </div>
-            <div className="myth-row myth-fact-box">
-              <CheckCircle2 size={18} color="#10B981" style={{ flexShrink: 0, marginTop: 2 }} />
-              <div>
-                <span className="myth-tag myth-tag-fact">Fact</span>
-                <p className="muted" style={{ fontSize: '0.86rem', lineHeight: 1.5, marginTop: 2 }}>{item.fact}</p>
-              </div>
-            </div>
-          </div>
-        ))}
+
+              <p className="myth-statement">“{item.myth}”</p>
+
+              {!guess ? (
+                <div className="myth-btn-row">
+                  <button
+                    className="myth-choice-btn myth-btn-myth"
+                    onClick={() => handleGuess(item, 'myth')}
+                  >
+                    <XCircle size={16} /> Myth
+                  </button>
+                  <button
+                    className="myth-choice-btn myth-btn-fact"
+                    onClick={() => handleGuess(item, 'fact')}
+                  >
+                    <CheckCircle2 size={16} /> Fact
+                  </button>
+                </div>
+              ) : (
+                <div className="myth-row myth-fact-box" style={{ animation: 'fadeUp 0.22s ease' }}>
+                  {isCorrect ? (
+                    <CheckCircle2 size={18} color="#10B981" style={{ flexShrink: 0, marginTop: 2 }} />
+                  ) : (
+                    <XCircle size={18} color="#8B5CF6" style={{ flexShrink: 0, marginTop: 2 }} />
+                  )}
+                  <div>
+                    <strong style={{ fontSize: '0.84rem', color: isCorrect ? '#10B981' : '#a78bfa' }}>
+                      {isCorrect ? 'Correct! +10 XP' : `Answer: ${item.verdict}`}
+                    </strong>
+                    <p className="muted" style={{ fontSize: '0.85rem', lineHeight: 1.5, marginTop: 2 }}>
+                      {item.fact}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </article>
+          )
+        })}
       </div>
     </div>
   )

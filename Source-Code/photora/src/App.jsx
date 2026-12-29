@@ -201,7 +201,16 @@ export default function App() {
             onSelectCountry={setSelectedCountry}
           />
         )}
-        {tab === 'rights' && <RightsView onNavigate={handleNavigate} onCopy={handleCopy} />}
+        {tab === 'rights' && (
+          <RightsView
+            onNavigate={handleNavigate}
+            onCopy={handleCopy}
+            onAddXp={(n) => {
+              setXp((x) => x + n)
+              showToast(`+${n} XP earned!`)
+            }}
+          />
+        )}
         {tab === 'scenario' && <ScenarioView onNavigate={handleNavigate} />}
         {tab === 'quiz' && <QuizView xp={xp} onAddXp={(n) => setXp((x) => x + n)} />}
         {tab === 'release' && <ReleaseView onCopy={handleCopy} />}
