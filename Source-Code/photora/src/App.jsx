@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Bookmark, Compass, FileSignature, Globe2, Home, Info, Moon, Play, Sparkles, Sun, Trophy } from 'lucide-react'
+import { Bookmark, Compass, FileSignature, Globe2, Home, Info, LogOut, Moon, Play, Sparkles, Sun, Trophy } from 'lucide-react'
 import { DAILY_TIPS } from './data/laws.js'
 import { PhotoraLogo } from './components/Logo.jsx'
 import { SplashScreen } from './components/SplashScreen.jsx'
+import { AuthGate } from './components/AuthGate.jsx'
 import { HomeView } from './components/HomeView.jsx'
 import { AtlasView } from './components/AtlasView.jsx'
 import { ScenarioView } from './components/ScenarioView.jsx'
@@ -35,6 +36,13 @@ export default function App() {
   const [selectedCountry, setSelectedCountry] = useState(null)
   const [toast, setToast] = useState('')
   const [showSplash, setShowSplash] = useState(true)
+  const [user, setUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('photora_session') || 'null')
+    } catch {
+      return null
+    }
+  })
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
@@ -72,9 +80,35 @@ export default function App() {
     }
   }
 
+  function handleAuthenticated(profile, persist) {
+    setUser(profile)
+    if (persist) {
+      localStorage.setItem('photora_session', JSON.stringify(profile))
+    } else {
+      localStorage.removeItem('photora_session')
+    }
+    setTab('home')
+  }
+
+  function handleSignOut() {
+    setUser(null)
+    localStorage.removeItem('photora_session')
+    showToast('Signed out — switch account or continue as guest!')
+  }
+
   function handleNavigate(nextTab) {
     setTab(nextTab)
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  if (!user) {
+    return (
+      <>
+        <AuthGate onAuthenticated={handleAuthenticated} onToast={showToast} />
+        {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
+        {toast && <div className="toast">{toast}</div>}
+      </>
+    )
   }
 
   return (
@@ -125,6 +159,16 @@ export default function App() {
               title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               {dark ? <Sun size={18} color="#FFB703" /> : <Moon size={18} color="#4361EE" />}
+            </button>
+            <button
+              className="user-chip"
+              onClick={handleSignOut}
+              title={`${user.name} (${user.isGuest ? 'Guest' : 'Member'}) — click to sign out`}
+              aria-label="Sign out or switch account"
+            >
+              <span className="user-avatar">{(user.name || 'P').charAt(0).toUpperCase()}</span>
+              <span className="user-chip-name">{user.isGuest ? 'Guest' : user.name.split(' ')[0]}</span>
+              <LogOut size={14} className="muted" />
             </button>
           </div>
         </div>
