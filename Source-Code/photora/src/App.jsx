@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Bookmark, Compass, FileSignature, Globe2, Home, Info, Moon, Play, ShieldCheck, Sparkles, Sun, TrendingUp, Trophy, User } from 'lucide-react'
+import { Bookmark, Compass, FileSignature, Globe2, HelpCircle, Home, Info, Moon, Play, ShieldCheck, Sparkles, Sun, TrendingUp, Trophy, User } from 'lucide-react'
 import { PhotoraLogo } from './components/Logo.jsx'
 import { SplashScreen } from './components/SplashScreen.jsx'
 import { AuthGate } from './components/AuthGate.jsx'
@@ -12,6 +12,7 @@ import { RightsView } from './components/RightsView.jsx'
 import { SavedView } from './components/SavedView.jsx'
 import { ProgressView } from './components/ProgressView.jsx'
 import { ProfileView } from './components/ProfileView.jsx'
+import { HelpView } from './components/HelpView.jsx'
 import { CountryModal } from './components/CountryModal.jsx'
 import { LESSONS } from './data/lessons.js'
 import { ACHIEVEMENTS, REWARDS } from './data/achievements.js'
@@ -25,7 +26,8 @@ const NAV_ITEMS = [
   { id: 'progress', label: 'Progress', icon: TrendingUp },
   { id: 'release', label: 'Release', icon: FileSignature },
   { id: 'saved', label: 'Saved', icon: Bookmark },
-  { id: 'profile', label: 'Profile', icon: User }
+  { id: 'profile', label: 'Profile', icon: User },
+  { id: 'help', label: 'Help', icon: HelpCircle }
 ]
 
 const DEFAULT_SETTINGS = {
@@ -447,6 +449,7 @@ export default function App() {
             onClaimReward={handleClaimReward}
           />
         )}
+        {tab === 'help' && <HelpView onNavigate={handleNavigate} onCopy={handleCopy} />}
         {tab === 'saved' && (
           <SavedView
             savedIds={savedIds}
