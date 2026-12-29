@@ -21,7 +21,28 @@ import {
   X,
   XCircle
 } from 'lucide-react'
-import { COUNTRIES, DAILY_TIPS, QUIZ_QUESTIONS, STATUS_META } from '../data/laws.js'
+import {
+  COUNTRIES,
+  DAILY_TIPS,
+  PLACE_RULES,
+  QUIZ_QUESTIONS,
+  REAL_LIFE_SITUATIONS,
+  SENSITIVE_ZONES,
+  STATUS_META
+} from '../data/laws.js'
+
+const SUGGESTED_TOPICS = [
+  'Airports',
+  'Hospitals',
+  'Drones',
+  'Street',
+  'Privacy',
+  'Model Release',
+  'Children',
+  'Police',
+  'France',
+  'India'
+]
 
 const CATEGORIES = [
   {
@@ -122,13 +143,36 @@ export function HomeView({
         c.name.toLowerCase().includes(q) ||
         c.region.toLowerCase().includes(q) ||
         c.tagline.toLowerCase().includes(q) ||
-        c.keyLaw.toLowerCase().includes(q)
+        c.keyLaw.toLowerCase().includes(q) ||
+        c.drones.toLowerCase().includes(q) ||
+        c.people.toLowerCase().includes(q) ||
+        c.police.toLowerCase().includes(q)
     ).slice(0, 4)
+    const places = PLACE_RULES.filter(
+      (p) =>
+        p.place.toLowerCase().includes(q) ||
+        p.simple.toLowerCase().includes(q) ||
+        p.worldNote.toLowerCase().includes(q)
+    ).slice(0, 3)
+    const situations = REAL_LIFE_SITUATIONS.filter(
+      (s) =>
+        s.title.toLowerCase().includes(q) ||
+        s.explanation.toLowerCase().includes(q) ||
+        s.bestMove.toLowerCase().includes(q)
+    ).slice(0, 3)
+    const zones = SENSITIVE_ZONES.filter(
+      (z) =>
+        z.title.toLowerCase().includes(q) ||
+        z.privacy.toLowerCase().includes(q) ||
+        z.consent.toLowerCase().includes(q) ||
+        z.rules.toLowerCase().includes(q)
+    ).slice(0, 3)
     const tips = DAILY_TIPS.filter((t) => t.toLowerCase().includes(q)).slice(0, 2)
     const cats = CATEGORIES.filter(
-      (cat) => cat.label.toLowerCase().includes(q) || cat.summary.toLowerCase().includes(q)
+      (cat) => cat.label.toLowerCase().includes(q) || cat.summary.toLowerCase().includes(q) || cat.rule.toLowerCase().includes(q)
     )
-    return { countries, tips, cats }
+    const total = countries.length + places.length + situations.length + zones.length + tips.length + cats.length
+    return { countries, places, situations, zones, tips, cats, total }
   }, [query])
 
   const miniQ = QUIZ_QUESTIONS[miniIdx]
@@ -166,9 +210,12 @@ export function HomeView({
             <Search size={19} className="dash-search-icon" />
             <input
               type="text"
-              placeholder="Search countries, drones, privacy, police, tips..."
+              placeholder="Search countries, airports, drones, privacy, situations..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') setQuery('')
+              }}
               aria-label="Search Photora dashboard"
             />
             {query && (
@@ -176,6 +223,21 @@ export function HomeView({
                 <X size={16} />
               </button>
             )}
+          </div>
+
+          {/* Instant Topic Suggestion Chips */}
+          <div className="topic-chip-row" aria-label="Suggested search topics">
+            <span className="topic-chip-label">Try:</span>
+            {SUGGESTED_TOPICS.map((topic) => (
+              <button
+                key={topic}
+                type="button"
+                className={`topic-chip ${query.toLowerCase() === topic.toLowerCase() ? 'active' : ''}`}
+                onClick={() => setQuery(topic)}
+              >
+                {topic}
+              </button>
+            ))}
           </div>
         </div>
 
@@ -202,27 +264,45 @@ export function HomeView({
       {/* Live Search Results Panel */}
       {searchResults && (
         <section className="card dash-search-results">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-            <h3>Search Results for “{query}”</h3>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <h3>Instant Suggestions for “{query}”</h3>
+              <span className="xp-chip" style={{ padding: '4px 10px', fontSize: '0.75rem' }}>
+                {searchResults.total} {searchResults.total === 1 ? 'match' : 'matches'}
+              </span>
+            </div>
             <button className="btn btn-soft" style={{ padding: '6px 12px', fontSize: '0.78rem' }} onClick={() => setQuery('')}>
               Clear
             </button>
           </div>
 
-          {searchResults.countries.length === 0 && searchResults.tips.length === 0 && searchResults.cats.length === 0 ? (
-            <p className="muted">No instant matches found. Try searching “Japan”, “drone”, “privacy”, or “USA”.</p>
+          {searchResults.total === 0 ? (
+            <p className="muted">No instant matches found. Try tapping one of the topic chips like “Airports”, “Drones”, “Privacy”, or “India”.</p>
           ) : (
-            <div style={{ display: 'grid', gap: 12 }}>
+            <div style={{ display: 'grid', gap: 14 }}>
+              {searchResults.zones.length > 0 && (
+                <div>
+                  <div className="dash-mini-label">Sensitive Zones (Privacy & Consent)</div>
+                  <div className="grid-2" style={{ gap: 10 }}>
+                    {searchResults.zones.map((z) => (
+                      <button key={z.id} className="dash-result-item" onClick={() => onNavigate('rights')}>
+                        <span style={{ fontSize: '1.3rem' }}>{z.emoji}</span>
+                        <div style={{ textAlign: 'left', flex: 1 }}>
+                          <strong>{z.title}</strong>
+                          <div className="muted" style={{ fontSize: '0.78rem' }}>{z.level} • Open Know Your Rights →</div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {searchResults.countries.length > 0 && (
                 <div>
-                  <div className="dash-mini-label">Countries</div>
+                  <div className="dash-mini-label">Country Guides</div>
                   <div className="grid-2" style={{ gap: 10 }}>
                     {searchResults.countries.map((c) => (
-                      <button
-                        key={c.id}
-                        className="dash-result-item"
-                        onClick={() => onSelectCountry(c)}
-                      >
+                      <button key={c.id} className="dash-result-item" onClick={() => onSelectCountry(c)}>
                         <span style={{ fontSize: '1.35rem' }}>{c.flag}</span>
                         <div style={{ textAlign: 'left', flex: 1 }}>
                           <strong>{c.name}</strong>
@@ -234,6 +314,40 @@ export function HomeView({
                         >
                           {STATUS_META[c.status].label}
                         </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {searchResults.places.length > 0 && (
+                <div>
+                  <div className="dash-mini-label">Easy Place Rules</div>
+                  <div className="grid-2" style={{ gap: 10 }}>
+                    {searchResults.places.map((p) => (
+                      <button key={p.id} className="dash-result-item" onClick={() => onNavigate('atlas')}>
+                        <span style={{ fontSize: '1.25rem' }}>{p.emoji}</span>
+                        <div style={{ textAlign: 'left', flex: 1 }}>
+                          <strong>{p.place}</strong>
+                          <div className="muted" style={{ fontSize: '0.78rem' }}>{p.simple}</div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {searchResults.situations.length > 0 && (
+                <div>
+                  <div className="dash-mini-label">Real-Life Situations</div>
+                  <div className="grid-2" style={{ gap: 10 }}>
+                    {searchResults.situations.map((s) => (
+                      <button key={s.id} className="dash-result-item" onClick={() => onNavigate('scenario')}>
+                        <span style={{ fontSize: '1.25rem' }}>{s.emoji}</span>
+                        <div style={{ textAlign: 'left', flex: 1 }}>
+                          <strong>{s.title}</strong>
+                          <div className="muted" style={{ fontSize: '0.78rem' }}>{s.label} • View explanation →</div>
+                        </div>
                       </button>
                     ))}
                   </div>
