@@ -256,7 +256,7 @@ button, input, select, textarea {
   border-radius: var(--radius-pill);
   padding: 7px;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   gap: 2px;
   box-shadow: var(--shadow-lg);
   z-index: 40;
@@ -1892,4 +1892,90 @@ button, input, select, textarea {
   border: 1px solid rgba(59, 130, 246, 0.26);
   font-size: 0.83rem;
   line-height: 1.48;
+}
+
+/* ===================================================
+   Know Your Rights Section
+   =================================================== */
+.right-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.right-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--right-color, #3b82f6);
+}
+.right-emoji {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+}
+.right-simple {
+  font-size: 0.93rem;
+  font-weight: 700;
+  line-height: 1.46;
+}
+
+.calm-step-card {
+  display: flex;
+  flex-direction: column;
+}
+.calm-step-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: #06080f;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.myth-card {
+  display: grid;
+  gap: 12px;
+}
+.myth-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.myth-fact-box {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 13px;
+  padding: 11px 12px;
+}
+.myth-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.myth-tag-myth {
+  background: rgba(139, 92, 246, 0.18);
+  color: #a78bfa;
+}
+.myth-tag-fact {
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
 }

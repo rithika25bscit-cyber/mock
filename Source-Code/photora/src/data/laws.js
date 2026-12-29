@@ -27,6 +27,83 @@ export const STATUS_META = {
 
 export const REGIONS = ['All', 'Americas', 'Europe', 'Asia', 'Oceania', 'Africa', 'Middle East']
 
+export const KNOW_YOUR_RIGHTS = [
+  {
+    id: 'public-view',
+    title: 'The Public View Right',
+    color: '#10B981',
+    emoji: '👀',
+    simple: 'In many countries, if you stand on a public sidewalk or park, you can photograph what is openly visible.',
+    detail: 'This generally covers skylines, streets, shops from outside, and public landmarks—always check for local security signs first.'
+  },
+  {
+    id: 'keep-photos',
+    title: 'Your Photos & Camera Stay Yours',
+    color: '#3B82F6',
+    emoji: '📷',
+    simple: 'Private security guards and passersby normally cannot force you to delete photos or seize your camera.',
+    detail: 'If someone claims you broke a rule, stay calm, step back onto public ground, and ask which law or site rule applies.'
+  },
+  {
+    id: 'ownership',
+    title: 'You Own What You Create',
+    color: '#8B5CF6',
+    emoji: '©️',
+    simple: 'The moment you press the shutter, copyright in your original photo automatically belongs to you in most nations.',
+    detail: 'Others generally need your permission before reposting, printing, or selling your work commercially.'
+  },
+  {
+    id: 'privacy-respect',
+    title: 'Others Have Privacy Rights Too',
+    color: '#00E5A0',
+    emoji: '🤝',
+    simple: 'Your creative freedom stops where another person’s private space or dignity begins.',
+    detail: 'Never shoot into private homes, restrooms, hospitals, or sensitive situations—and always ask parents before photographing children.'
+  },
+  {
+    id: 'boundaries',
+    title: 'Public vs. Private Boundaries',
+    color: '#60A5FA',
+    emoji: '📍',
+    simple: 'Malls, cafés, museums, and hotels are private property even when open to everyone.',
+    detail: 'Staff can set photo rules or ask you to leave. Stepping outside onto a public street usually changes what rules apply.'
+  },
+  {
+    id: 'commercial',
+    title: 'Editorial vs. Commercial Use',
+    color: '#A78BFA',
+    emoji: '💼',
+    simple: 'Taking a photo and selling it for an ad are two very different things legally.',
+    detail: 'Personal, educational, and news use is often more flexible, while ads and paid brands usually require signed model releases.'
+  }
+]
+
+export const CALM_STEPS = [
+  { step: '01', title: 'Stay Calm & Friendly', color: '#10B981', text: 'Lower your camera slightly, smile, and keep your voice relaxed. Calm energy solves most misunderstandings fast.' },
+  { step: '02', title: 'Check Where You Stand', color: '#3B82F6', text: 'Are you on a public sidewalk or inside private property? Knowing the boundary helps you respond politely and accurately.' },
+  { step: '03', title: 'Explain Simply', color: '#8B5CF6', text: 'Say who you are and what you are shooting (e.g., “Just taking architecture photos for my portfolio”).' },
+  { step: '04', title: 'Protect Safety First', color: '#00E5A0', text: 'If tension rises or you are asked to leave private land, walk away calmly. No single photograph is worth your safety.' }
+]
+
+export const MYTHS_FACTS = [
+  {
+    myth: '“A mall guard can force me to hand over my memory card.”',
+    fact: 'Generally FALSE. Private staff can ask you to stop shooting or leave the property, not seize your gear or force deletion.'
+  },
+  {
+    myth: '“If I take a photo on a public street, I can sell it for any ad.”',
+    fact: 'Generally FALSE. Commercial ads almost always require signed model or property releases from identifiable people.'
+  },
+  {
+    myth: '“No-flash signs in museums are just to be annoying.”',
+    fact: 'FALSE. Intense camera flashes gradually fade ancient pigments, textiles, and priceless historic paintings.'
+  },
+  {
+    myth: '“Drones follow the exact same rules as handheld cameras.”',
+    fact: 'FALSE. Aviation authorities (FAA, DGCA, CAA, EASA, CASA) regulate drone weight, altitude, crowds, and no-fly zones.'
+  }
+]
+
 export const PLACE_RULES = [
   {
     id: 'streets',

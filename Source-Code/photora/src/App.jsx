@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Bookmark, Compass, FileSignature, Globe2, Home, Info, LogOut, Moon, Play, Sparkles, Sun, Trophy } from 'lucide-react'
+import { Bookmark, Compass, FileSignature, Globe2, Home, Info, LogOut, Moon, Play, ShieldCheck, Sparkles, Sun, Trophy } from 'lucide-react'
 import { PhotoraLogo } from './components/Logo.jsx'
 import { SplashScreen } from './components/SplashScreen.jsx'
 import { AuthGate } from './components/AuthGate.jsx'
@@ -8,12 +8,14 @@ import { AtlasView } from './components/AtlasView.jsx'
 import { ScenarioView } from './components/ScenarioView.jsx'
 import { QuizView } from './components/QuizView.jsx'
 import { ReleaseView } from './components/ReleaseView.jsx'
+import { RightsView } from './components/RightsView.jsx'
 import { SavedView } from './components/SavedView.jsx'
 import { CountryModal } from './components/CountryModal.jsx'
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', icon: Home },
   { id: 'atlas', label: 'Atlas', icon: Globe2 },
+  { id: 'rights', label: 'Rights', icon: ShieldCheck },
   { id: 'scenario', label: 'Check', icon: Compass },
   { id: 'quiz', label: 'Quiz', icon: Trophy },
   { id: 'release', label: 'Release', icon: FileSignature },
@@ -199,6 +201,7 @@ export default function App() {
             onSelectCountry={setSelectedCountry}
           />
         )}
+        {tab === 'rights' && <RightsView onNavigate={handleNavigate} onCopy={handleCopy} />}
         {tab === 'scenario' && <ScenarioView onNavigate={handleNavigate} />}
         {tab === 'quiz' && <QuizView xp={xp} onAddXp={(n) => setXp((x) => x + n)} />}
         {tab === 'release' && <ReleaseView onCopy={handleCopy} />}
