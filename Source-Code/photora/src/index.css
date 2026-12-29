@@ -1716,6 +1716,17 @@ button, input, select, textarea {
   line-height: 1.55;
   flex: 1;
 }
+.tip-share-btn {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.36);
+  color: #10b981;
+}
+.tip-share-cta {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
 .dash-tip-controls {
   display: flex;
   align-items: center;

@@ -13,6 +13,7 @@ import {
   LogOut,
   Play,
   Search,
+  Share2,
   Shield,
   Sparkles,
   Trophy,
@@ -127,9 +128,29 @@ export function HomeView({
 }) {
   const [query, setQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState(CATEGORIES[0])
-  const [tipIdx, setTipIdx] = useState(0)
+  const [tipIdx, setTipIdx] = useState(() => {
+    const start = new Date(new Date().getFullYear(), 0, 0)
+    const dayOfYear = Math.floor((Date.now() - start.getTime()) / 86400000)
+    return dayOfYear % DAILY_TIPS.length
+  })
   const [miniIdx, setMiniIdx] = useState(0)
   const [miniPick, setMiniPick] = useState(null)
+
+  async function handleShareTip(tipText) {
+    const sharePayload = `📸 Photora Daily Legal Awareness Tip:\n"${tipText}"\n\nCapture Free. Know the Law. #Photora #PhotographyRights`
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Photora — Daily Photography Law Tip',
+          text: sharePayload
+        })
+        return
+      } catch (err) {
+        if (err?.name === 'AbortError') return
+      }
+    }
+    onCopy(sharePayload, 'Tip ready to share — copied!')
+  }
 
   const homeCountry = COUNTRIES.find((c) => c.id === user?.country) || COUNTRIES[0]
   const nextBadge = BADGE_STEPS.find((b) => xp < b.min) || BADGE_STEPS[BADGE_STEPS.length - 1]
@@ -439,22 +460,40 @@ export function HomeView({
         {/* Tips Carousel Card */}
         <article className="card dash-bento-card dash-tips-card">
           <div className="dash-card-top">
-            <span className="dash-card-pill" style={{ background: 'rgba(255,183,3,0.22)', color: '#b77900' }}>
-              <Lightbulb size={14} /> Daily Tip {tipIdx + 1}/{DAILY_TIPS.length}
+            <span className="dash-card-pill" style={{ background: 'rgba(16,185,129,0.2)', color: '#10b981' }}>
+              <Lightbulb size={14} /> Daily Legal Tip {tipIdx + 1}/{DAILY_TIPS.length}
             </span>
-            <button
-              className="icon-btn"
-              style={{ width: 32, height: 32 }}
-              onClick={() => onCopy(DAILY_TIPS[tipIdx], 'Tip copied!')}
-              aria-label="Copy tip"
-              title="Copy tip"
-            >
-              <Copy size={14} />
-            </button>
+            <div style={{ display: 'flex', gap: 6 }}>
+              <button
+                className="icon-btn"
+                style={{ width: 32, height: 32 }}
+                onClick={() => onCopy(DAILY_TIPS[tipIdx], 'Daily tip copied!')}
+                aria-label="Copy daily tip"
+                title="Copy tip"
+              >
+                <Copy size={14} />
+              </button>
+              <button
+                className="icon-btn tip-share-btn"
+                style={{ width: 32, height: 32 }}
+                onClick={() => handleShareTip(DAILY_TIPS[tipIdx])}
+                aria-label="Share daily tip"
+                title="Share tip"
+              >
+                <Share2 size={14} />
+              </button>
+            </div>
           </div>
 
-          <h3 style={{ fontSize: '1.18rem', marginTop: 10 }}>Lens Wisdom</h3>
+          <h3 style={{ fontSize: '1.18rem', marginTop: 10 }}>Today’s Legal Awareness</h3>
           <p className="dash-tip-text">{DAILY_TIPS[tipIdx]}</p>
+
+          <button
+            className="btn btn-mint tip-share-cta"
+            onClick={() => handleShareTip(DAILY_TIPS[tipIdx])}
+          >
+            <Share2 size={15} /> Share Today’s Tip
+          </button>
 
           <div className="dash-tip-controls">
             <div className="dash-dots">
