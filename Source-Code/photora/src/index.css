@@ -1779,3 +1779,117 @@ button, input, select, textarea {
   margin-top: auto;
   padding-top: 4px;
 }
+
+/* ===================================================
+   Easy Place Rules Guide
+   =================================================== */
+.atlas-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elev);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin: 10px 0 4px;
+}
+
+.atlas-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.atlas-switch-btn.active {
+  background: var(--grad-prism);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.28);
+}
+
+.place-rule-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.place-rule-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--rule-color, #3b82f6);
+}
+
+.place-simple {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.place-lists {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 560px) {
+  .place-lists {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.place-list-box {
+  border-radius: 14px;
+  padding: 12px 13px;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  border: 1px solid var(--border);
+}
+.place-can {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.26);
+}
+.place-watch {
+  background: rgba(139, 92, 246, 0.1);
+  border-color: rgba(139, 92, 246, 0.26);
+}
+.place-list-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+.place-list-box ul {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.place-world-note {
+  margin-top: auto;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.11);
+  border: 1px solid rgba(59, 130, 246, 0.26);
+  font-size: 0.83rem;
+  line-height: 1.48;
+}

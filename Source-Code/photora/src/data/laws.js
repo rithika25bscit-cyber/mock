@@ -27,6 +27,145 @@ export const STATUS_META = {
 
 export const REGIONS = ['All', 'Americas', 'Europe', 'Asia', 'Oceania', 'Africa', 'Middle East']
 
+export const PLACE_RULES = [
+  {
+    id: 'streets',
+    place: 'Public Streets & Sidewalks',
+    emoji: '🏙️',
+    badge: 'Allowed',
+    color: '#10B981',
+    simple: 'Usually free to shoot buildings, scenery, and street life from open public sidewalks.',
+    canDo: [
+      'Photograph architecture, street art, sunsets, and passing crowds.',
+      'Stand safely on public pavements without blocking pedestrians or traffic.'
+    ],
+    watchOut: [
+      'Avoid zooming into private windows, homes, or fenced backyards.',
+      'Do not follow or repeatedly photograph one stranger who looks uncomfortable.'
+    ],
+    worldNote: 'Very open in the USA, UK, Australia, and Sweden. In France, Germany, South Korea, and UAE, ask before posting close-up faces of strangers.'
+  },
+  {
+    id: 'parks',
+    place: 'Parks, Beaches & Nature',
+    emoji: '🌳',
+    badge: 'Allowed',
+    color: '#10B981',
+    simple: 'Great for landscapes and outdoor shoots—just respect privacy and drone bans.',
+    canDo: [
+      'Shoot trees, coastlines, trails, and wide scenic views for personal use.',
+      'Use handheld cameras freely in most public city parks.'
+    ],
+    watchOut: [
+      'Be extra respectful at beaches and pools where people wear swimwear.',
+      'Check rules before using drones—many national parks ban them to protect wildlife.'
+    ],
+    worldNote: 'Sweden’s “Right to Roam” and Australia’s open beaches are friendly. South Africa and US national parks restrict drones tightly.'
+  },
+  {
+    id: 'museums',
+    place: 'Museums, Galleries & Temples',
+    emoji: '🏛️',
+    badge: 'Ask First',
+    color: '#3B82F6',
+    simple: 'Always check the door sign—flash and tripods are often prohibited to protect art.',
+    canDo: [
+      'Take quiet, handheld, no-flash photos where signs permit it.',
+      'Admire and photograph exteriors and courtyards politely.'
+    ],
+    watchOut: [
+      'Never use flash near paintings, ancient textiles, or religious idols.',
+      'Temporary exhibitions and sacred prayer rooms often ban cameras completely.'
+    ],
+    worldNote: 'India, Mexico, and Italy may charge small camera or tripod fees at heritage sites. Japan’s shrines often display “No Photo” signs.'
+  },
+  {
+    id: 'malls',
+    place: 'Malls, Cafés & Shops',
+    emoji: '☕',
+    badge: 'Ask First',
+    color: '#3B82F6',
+    simple: 'These feel public, but they are private property—owners set the photo rules.',
+    canDo: [
+      'Snap a quick photo of your coffee, food, or friends with staff okay.',
+      'Step outside onto the public sidewalk if you want wide exterior shots.'
+    ],
+    watchOut: [
+      'Avoid setting up tripods, lights, or big lenses without manager permission.',
+      'If security asks you to stop, stay polite and put the camera away.'
+    ],
+    worldNote: 'Nearly everywhere (USA, UK, India, Singapore, Japan), private property owners can legally ask you to stop photographing or leave.'
+  },
+  {
+    id: 'transit',
+    place: 'Airports, Train & Metro Stations',
+    emoji: '✈️',
+    badge: 'Restricted',
+    color: '#8B5CF6',
+    simple: 'Casual travel snaps are usually okay, but never film security checks or staff gates.',
+    canDo: [
+      'Photograph departure boards, architecture, or travel selfies in open halls.',
+      'Keep your gear compact and out of commuter walkways.'
+    ],
+    watchOut: [
+      'Never photograph X-ray scanners, passport desks, or security officers.',
+      'Avoid using tripods on busy platforms—they are often banned for safety.'
+    ],
+    worldNote: 'Singapore, India, UAE, and Japan strictly watch transit security zones. Some European stations require permits for pro shoots.'
+  },
+  {
+    id: 'gov',
+    place: 'Government & Military Buildings',
+    emoji: '🛡️',
+    badge: 'Avoid',
+    color: '#7C3AED',
+    simple: 'Skip sensitive sites completely unless signs clearly say photography is permitted.',
+    canDo: [
+      'Enjoy famous historic parliament exteriors only from designated tourist spots.',
+      'Look for official visitor guidance before raising a camera.'
+    ],
+    watchOut: [
+      'Never shoot military bases, border fences, embassies, or police checkpoints.',
+      'Ignore this at your own risk—security can detain cameras or issue heavy fines.'
+    ],
+    worldNote: 'Marked “Skyddsobjekt” in Sweden, “National Key Points” in South Africa, and strictly protected under Official Secrets or Cybercrime laws in India and UAE.'
+  },
+  {
+    id: 'markets',
+    place: 'Festivals, Markets & Street Events',
+    emoji: '🎪',
+    badge: 'Allowed',
+    color: '#10B981',
+    simple: 'Events are lively and camera-friendly—a smile and quick nod unlocks amazing shots.',
+    canDo: [
+      'Capture colourful stalls, performers, lights, and festive atmosphere.',
+      'Ask vendors warmly before photographing close-ups of handmade goods.'
+    ],
+    watchOut: [
+      'Never block performers, parades, or emergency paths.',
+      'If using a photo to sell ads or products later, get a signed model release.'
+    ],
+    worldNote: 'Public festivals are generally easier to publish even in stricter privacy countries like Germany and France when framed as event/crowd scenes.'
+  },
+  {
+    id: 'sensitive',
+    place: 'Schools, Playgrounds & Hospitals',
+    emoji: '🏥',
+    badge: 'Avoid',
+    color: '#7C3AED',
+    simple: 'Always protect privacy and safety—never photograph patients or children without permission.',
+    canDo: [
+      'Only take photos if you have clear consent from a parent, guardian, or facility.',
+      'Keep cameras lowered around clinics, entrances, and family areas.'
+    ],
+    watchOut: [
+      'Do not take candid photos of minors anywhere in the world without guardian approval.',
+      'Avoid capturing medical records, patient faces, or ambulance emergencies.'
+    ],
+    worldNote: 'Strict privacy and child-protection expectations apply globally, with especially heavy penalties for posting online without consent.'
+  }
+]
+
 export const COUNTRIES = [
   {
     id: 'usa',

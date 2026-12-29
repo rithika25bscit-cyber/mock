@@ -58,6 +58,23 @@ Tip: ${country.tip}
             </button>
           </div>
 
+          <div
+            style={{
+              background: 'rgba(59, 130, 246, 0.14)',
+              border: '1px solid rgba(59, 130, 246, 0.32)',
+              borderRadius: 14,
+              padding: '13px 16px',
+              fontSize: '0.9rem',
+              lineHeight: 1.5
+            }}
+          >
+            <strong>In Simple Words:</strong>{' '}
+            {country.status === 'open' && `In ${country.name}, public street photography is generally relaxed—just stay on public land and respect private property.`}
+            {country.status === 'caution' && `In ${country.name}, you can enjoy public sightseeing freely, but watch for "No Photo" signs, cultural etiquette, and drone permits.`}
+            {country.status === 'strict' && `In ${country.name}, personal privacy is strongly protected—ask permission before posting close-up faces of strangers.`}
+            {country.status === 'restricted' && `In ${country.name}, laws around people and security sites are strict—avoid shooting strangers, officials, or accidents without consent.`}
+          </div>
+
           <div className="law-row">
             <h4><Camera size={16} color={country.accent} /> Public Spaces & Street Photography</h4>
             <p>{country.publicSpaces}</p>
